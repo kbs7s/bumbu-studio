@@ -1,0 +1,170 @@
+## quality|Quality|الجودة
+@ param_layer_height|Layer height|ارتفاع الطبقة
+layer_height|n|0.2|mm||Layer height|ارتفاع الطبقة|Thickness of every printed layer except the first. Lower values hide the layer lines and render curves better, but the print takes longer because there are more layers.|سُمك كل طبقة مطبوعة ما عدا الأولى. القيمة الأصغر تُخفي خطوط الطبقات وتُظهر المنحنيات أنعم، لكن الطباعة تطول لأن عدد الطبقات يزيد.
++ لفوهة 0.4 مم: استخدم 0.20 للاستخدام العام، و0.12 أو 0.08 للمجسمات الدقيقة، و0.24 للسرعة. لا تتجاوز نحو 70% من قطر الفوهة.|With a 0.4 mm nozzle use 0.20 for general work, 0.12 or 0.08 for fine figures, 0.24 for speed. Stay under roughly 70% of the nozzle diameter.
+initial_layer_print_height|n|0.2|mm||Initial layer height|ارتفاع الطبقة الأولى|Thickness of the first layer only. A slightly thicker first layer tolerates small bed unevenness and sticks better.|سُمك الطبقة الأولى فقط. الطبقة الأولى الأسمك قليلاً تتحمّل عدم استواء السطح البسيط وتلتصق أفضل.
++ اتركها 0.2 مم مع فوهة 0.4 حتى لو كانت بقية الطبقات أرفع.|Keep 0.2 mm with a 0.4 nozzle even when the other layers are thinner.
+enable_mixed_color_sublayer|c|0|||Mixed color sublayer|طبقات فرعية لمزج الألوان|Splits layers that use a mixed filament into thinner sub-layers of its component colors, so the eye sees a blended color.|يقسم الطبقات التي تستخدم فيلامنتاً ممزوجاً إلى طبقات فرعية أرفع من ألوانه المكوِّنة، فتراها العين لوناً واحداً ممزوجاً.
++ لا يفيد إلا إذا أضفت Mixed Filament، ويزيد عدد مرات تبديل اللون والهدر.|Only useful after adding a Mixed Filament. It increases filament changes and waste.
+@ param_line_width|Line width|عرض الخط
+line_width|n|0.42|mm|A|Default|الافتراضي|Fallback width of the extruded line, used wherever a specific width below is 0.|العرض الاحتياطي لخط البلاستيك، ويُستخدم لأي نوع خط قيمته أدناه تساوي 0.
++ العرض الطبيعي بين 100% و120% من قطر الفوهة.|A normal width is 100% to 120% of the nozzle diameter.
+initial_layer_line_width|n|0.5|mm|A|Initial layer|الطبقة الأولى|Line width on the first layer. Wider lines press more plastic onto the plate and improve adhesion.|عرض الخط في الطبقة الأولى. الخط الأعرض يضغط بلاستيكاً أكثر على السطح فيتحسن الالتصاق.
+initial_layer_infill_line_width|n|0.5|mm|A|Initial layer infill|حشو الطبقة الأولى|Line width of the fill inside the first layer. Walls and supports keep the initial layer width. 0 means same as Initial layer.|عرض خطوط التعبئة داخل الطبقة الأولى فقط، أما الجدران والدعامات فتبقى على عرض الطبقة الأولى. القيمة 0 تعني نفس عرض الطبقة الأولى.
+outer_wall_line_width|n|0.42|mm|A|Outer wall|الجدار الخارجي|Width of the visible outside line. Narrower lines reproduce small details and sharp text better.|عرض الخط الخارجي المرئي. الخط الأضيق يُظهر التفاصيل الصغيرة والكتابة الحادة أفضل.
+inner_wall_line_width|n|0.45|mm|A|Inner wall|الجدار الداخلي|Width of the walls behind the outer one. Slightly wider lines print faster and bond more strongly.|عرض الجدران الواقعة خلف الجدار الخارجي. العرض الأكبر قليلاً يسرّع الطباعة ويقوّي التماسك.
+top_surface_line_width|n|0.42|mm|A|Top surface|السطح العلوي|Width of the lines on visible top surfaces. Narrower lines give a finer finish.|عرض خطوط الأسطح العلوية المرئية. الخطوط الأضيق تعطي سطحاً أدق.
+sparse_infill_line_width|n|0.45|mm|A|Sparse infill|الحشو الداخلي|Width of the internal infill lines. Wider lines make stronger, faster infill.|عرض خطوط الحشو الداخلي. الخطوط الأعرض أقوى وأسرع.
+internal_solid_infill_line_width|n|0.42|mm|A|Internal solid infill|الحشو المصمت الداخلي|Width of lines in fully solid layers hidden inside the part.|عرض الخطوط في الطبقات المصمتة المخفية داخل القطعة.
+support_line_width|n|0.42|mm|A|Support|الدعامات|Width of support lines. Narrower supports are easier to break off but weaker.|عرض خطوط الدعامات. الدعامة الأضيق أسهل في الإزالة لكنها أضعف.
+@ param_seam|Seam|خط الالتقاء (الدرزة)
+seam_position|s|aligned|||Seam position|موضع خط الالتقاء|Each wall loop starts and ends at one point, which leaves a small mark called the seam. This option decides where those marks go.|كل حلقة جدار تبدأ وتنتهي عند نقطة تترك أثراً صغيراً يسمى الدرزة. هذا الخيار يحدد مكان تلك الآثار على القطعة.
+~nearest|Nearest|الأقرب|Closest point to the nozzle; shortest travel, scattered marks.|أقرب نقطة للفوهة: أقصر حركة لكن الآثار متفرقة.
+~aligned|Aligned|محاذاة|Marks line up in one vertical line, preferably on a corner.|تصطف الآثار في خط عمودي واحد، ويفضَّل عند الزوايا.
+~back|Back|الخلف|Marks go to the back of the plate; good for models with a front face.|توضع الآثار في الجهة الخلفية: مناسب للمجسمات ذات الواجهة.
+~random|Random|عشوائي|Marks spread everywhere; no line, but small dots over the surface.|تتوزع الآثار في كل مكان: لا يظهر خط لكن تظهر نقاط صغيرة.
++ للمجسمات اختر Back ثم أدر المجسم ليكون ظهره للخلف، أو حدد المكان يدوياً بأداة Seam painting.|For figures choose Back and turn the model so its back faces the rear, or mark the place yourself with Seam painting.
+seam_placement_away_from_overhangs|c|0||A|Seam placement away from overhangs(experimental)|إبعاد الدرزة عن البروزات (تجريبي)|Keeps seams off overhanging areas in Aligned and Back modes, because a seam over air tends to droop.|يُبعد الدرزة عن المناطق البارزة في وضعي المحاذاة والخلف، لأن بداية الخط فوق الفراغ تتدلى غالباً.
+seam_embedded_headroom|n|10|mm|A|Embedded seam headroom|مسافة إخفاء الدرزة|When a seam can be hidden inside the print, for example where two materials meet, prefers a start point with at least this much hidden wall before the wall becomes visible. Hides flaws after a filament change. 0 turns it off.|إذا أمكن إخفاء الدرزة داخل القطعة، كمكان التقاء مادتين، يفضّل البرنامج نقطة بداية يليها هذا الطول من الجدار المخفي قبل أن يصبح مرئياً. يخفي عيوب ما بعد تبديل الفيلامنت. القيمة 0 توقفه.
+seam_slope_conditional|c|1||A|Smart scarf seam application|تطبيق الدرزة المائلة بذكاء|Uses a scarf (gradually sloped) joint only on smooth walls that have no sharp corner to hide a normal seam.|يستخدم الدرزة المائلة المتدرجة فقط على الجدران الملساء التي لا تحتوي زاوية حادة تُخفي الدرزة العادية.
+scarf_angle_threshold|i|155|°|A en:v.seam_slope_conditional=='1'|Scarf application angle threshold|حد زاوية الدرزة المائلة|A wall whose sharpest corner angle is larger than this counts as smooth and gets a scarf seam.|الجدار الذي تكون أحدّ زاوية فيه أكبر من هذه القيمة يُعد أملساً ويحصل على درزة مائلة.
+seam_slope_entire_loop|c|0||A|Scarf around entire wall|الدرزة المائلة على كامل الجدار|Stretches the slope along the full wall loop instead of a short section.|يمد الميل على طول حلقة الجدار كلها بدلاً من جزء قصير.
+seam_slope_steps|i|10||A|Scarf steps|خطوات الدرزة المائلة|Minimum number of small segments used to build the slope. More steps make a smoother ramp.|أقل عدد من المقاطع الصغيرة لبناء الميل. الخطوات الأكثر تعطي تدرجاً أنعم.
+seam_slope_inner_walls|c|1||A|Scarf joint for inner walls|درزة مائلة للجدران الداخلية|Applies the scarf joint to inner walls as well.|يطبّق الدرزة المائلة على الجدران الداخلية أيضاً.
+override_filament_scarf_seam_setting|c|0||A|Override filament scarf seam setting|تجاوز إعداد الدرزة في الفيلامنت|Scarf type, height, gap and length normally come from the filament preset. Enable this to set them here, per object or modifier.|نوع الدرزة المائلة وارتفاعها وفجوتها وطولها تأتي عادة من إعدادات الفيلامنت. فعّله لتحديدها هنا لكل مجسم أو جزء.
+seam_slope_type|s|none||A if:v.override_filament_scarf_seam_setting=='1'|Scarf seam type|نوع الدرزة المائلة|Which walls get a scarf seam.|الجدران التي تُطبق عليها الدرزة المائلة.
+~none|None|بدون|Normal seam only.|درزة عادية فقط.
+~external|Contour|المحيط الخارجي|Outside contours only.|المحيط الخارجي فقط.
+~all|Contour and hole|المحيط والثقوب|Outside contours and holes.|المحيط الخارجي والثقوب.
+seam_slope_start_height|t|10%|mm/%|A if:v.override_filament_scarf_seam_setting=='1'|Scarf start height|ارتفاع بداية الميل|Height at which the slope starts, in mm or as a percentage of the layer height.|الارتفاع الذي يبدأ عنده الميل، بالمليمتر أو كنسبة من ارتفاع الطبقة.
+seam_slope_gap|t|0|mm/%|A if:v.override_filament_scarf_seam_setting=='1'|Scarf slope gap|فجوة الدرزة المائلة|Shortens the loop by this amount so the joint does not bulge.|يقصّر الحلقة بهذا المقدار حتى لا يبرز مكان الالتقاء.
+seam_slope_min_length|n|10|mm|A if:v.override_filament_scarf_seam_setting=='1'|Scarf length|طول الدرزة المائلة|Length of the sloped section. 0 effectively turns the scarf off.|طول الجزء المائل. القيمة 0 تلغي الدرزة المائلة فعلياً.
+role_base_wipe_speed|c|1||A|Role-based wipe speed|سرعة المسح حسب نوع الخط|The nozzle wipes at the speed of the line it has just printed, for example outer wall speed after an outer wall.|تمسح الفوهة بنفس سرعة الخط الذي طبعته للتو، مثل سرعة الجدار الخارجي بعد طباعته.
+wipe_speed|t|80%|mm/s or %|A if:v.role_base_wipe_speed=='0'|Wipe speed|سرعة المسح|Fixed wipe speed. A percentage is taken from the travel speed.|سرعة مسح ثابتة. النسبة المئوية تُحسب من سرعة التنقل.
+@ param_precision|Precision|الدقة
+slice_closing_radius|n|0.049|mm|A|Slice gap closing radius|نصف قطر سد الشقوق|Cracks in the model narrower than twice this value are closed while slicing. Large values can remove real details.|الشقوق في المجسم الأضيق من ضعف هذه القيمة تُغلق أثناء التقطيع. القيم الكبيرة قد تمحو تفاصيل حقيقية.
+resolution|n|0.012|mm|A|Resolution|دقة المسار|How much the contour may be simplified before making G-code. Smaller keeps more detail but makes larger files and slower slicing.|مقدار التبسيط المسموح لحدود المجسم قبل إنشاء G-code. القيمة الأصغر تحفظ تفاصيل أكثر لكنها تكبّر الملف وتبطئ التقطيع.
+enable_arc_fitting|c|0||A|Arc fitting|تحويل المنحنيات إلى أقواس|Writes curves as real arcs (G2/G3) instead of many short straight lines, giving smaller files.|يكتب المنحنيات كأقواس حقيقية (G2/G3) بدلاً من خطوط مستقيمة قصيرة كثيرة، فيصغر الملف.
+xy_hole_compensation|n|0|mm|A|X-Y hole compensation|تعويض الثقوب في X-Y|Resizes holes. Positive values make holes larger, negative values make them smaller.|يغيّر حجم الثقوب. القيمة الموجبة تكبّر الثقوب والسالبة تصغّرها.
++ إذا كان المسمار أو المحور لا يدخل، جرّب 0.05 ثم 0.10 مم.|If a screw or shaft does not fit, try 0.05 and then 0.10 mm.
+xy_contour_compensation|n|0|mm|A|X-Y contour compensation|تعويض المحيط في X-Y|Resizes the outside contour. Positive makes the part larger, negative makes it smaller.|يغيّر حجم المحيط الخارجي. القيمة الموجبة تكبّر القطعة والسالبة تصغّرها.
++ للقطع المتداخلة الضيقة استخدم قيمة سالبة صغيرة مثل ‎-0.05.|For parts that fit too tightly use a small negative value such as -0.05.
+enable_circle_compensation|c|0||A|Auto circle contour-hole compensation|تعويض تلقائي للدوائر|Experimental. Corrects the size of round holes and round outlines smaller than 50 mm. Works only with PLA Basic, PLA CF, PET CF, PETG CF and PETG HF.|تجريبي. يصحح مقاس الثقوب والحواف الدائرية التي يقل قطرها عن 50 مم. يعمل فقط مع PLA Basic وPLA CF وPET CF وPETG CF وPETG HF.
+circle_compensation_manual_offset|n|0|mm|A if:v.enable_circle_compensation=='1'|User Customized Offset|إزاحة مخصصة|Fine-tunes the automatic circle correction. Positive gives a tighter fit, negative a looser one.|يضبط التعويض التلقائي للدوائر. القيمة الموجبة تجعل التركيب أضيق والسالبة أوسع.
+elefant_foot_compensation|n|0.15|mm|A|Elephant foot compensation|تعويض قدم الفيل|The first layer is squashed and spreads outward. This shrinks it so the bottom edge stays straight.|الطبقة الأولى تنضغط فتتمدد للخارج كقدم الفيل. هذا الخيار يقلّصها لتبقى الحافة السفلية مستقيمة.
++ زدها قليلاً إذا كانت الحافة السفلية منتفخة، وقللها إذا ضعف الالتصاق.|Raise it if the bottom edge bulges; lower it if adhesion suffers.
+precise_z_height|c|0||A|Precise Z height|ارتفاع Z دقيق|Experimental. Adjusts the last few layer heights so the finished object has its exact designed height.|تجريبي. يعدّل ارتفاع آخر الطبقات ليخرج المجسم بارتفاعه التصميمي بالضبط.
++ تفعيله مع برج التهيئة قد يزيد حجم البرج.|Using it together with the prime tower may make the tower larger.
+@ param_ironing|Ironing|كيّ السطح
+ironing_type|s|no ironing||A|Ironing Type|نوع الكيّ|The hot nozzle passes again over flat top surfaces with very little plastic to melt them smooth.|تمر الفوهة الساخنة مرة ثانية على الأسطح العلوية المستوية مع كمية قليلة جداً من البلاستيك لتنعيمها.
+~no ironing|No ironing|بدون كيّ|Disabled.|معطّل.
+~top|Top surfaces|الأسطح العلوية|Every upward-facing surface.|كل سطح متجه للأعلى.
+~topmost|Topmost surface|السطح الأعلى فقط|Only the highest surface of the object.|أعلى سطح في المجسم فقط.
+~solid|All solid layer|كل الطبقات المصمتة|All solid layers, even hidden ones. Very slow.|كل الطبقات المصمتة حتى المخفية. بطيء جداً.
++ ممتاز للوحات والأسماء المسطحة، ولا يفيد الأسطح المنحنية. يزيد الوقت.|Great for flat signs and name plates, useless on curved tops. Adds time.
+ironing_pattern|p|zig-zag||A if:v.ironing_type!='no~ironing'|Ironing Pattern|نمط الكيّ|Path the nozzle follows while ironing.|المسار الذي تتبعه الفوهة أثناء الكيّ.
+~concentric|Concentric|متحد المركز|Follows the outline inward.|يتبع الحدود نحو الداخل.
+~zig-zag|Rectilinear|خطوط مستقيمة|Straight parallel lines.|خطوط مستقيمة متوازية.
+ironing_speed|n|30|mm/s|A if:v.ironing_type!='no~ironing'|Ironing speed|سرعة الكيّ|Speed of the ironing pass. Slower is usually smoother.|سرعة تمرير الكيّ. الأبطأ أنعم غالباً.
+ironing_flow|n|10%|%|A if:v.ironing_type!='no~ironing'|Ironing flow|تدفق الكيّ|Plastic extruded while ironing, relative to a normal layer. Too much leaves ridges, too little leaves gaps.|كمية البلاستيك أثناء الكيّ نسبة إلى الطبقة العادية. الزيادة تترك حوافاً والنقص يترك فراغات.
+ironing_spacing|n|0.15|mm|A if:v.ironing_type!='no~ironing'|Ironing line spacing|تباعد خطوط الكيّ|Distance between ironing lines. Smaller is smoother and slower.|المسافة بين خطوط الكيّ. الأصغر أنعم وأبطأ.
+ironing_inset|n|0.21|mm|A if:v.ironing_type!='no~ironing'|Ironing inset|إزاحة الكيّ عن الحافة|Distance kept from the edge, so melted plastic is not pushed over the side.|المسافة المتروكة عن الحافة حتى لا يُدفع البلاستيك الذائب خارجها.
+ironing_direction|n|45|°|A if:v.ironing_type!='no~ironing'|ironing direction|اتجاه الكيّ|Angle between the ironing lines and the top surface lines.|الزاوية بين خطوط الكيّ وخطوط السطح العلوي.
+@ param_wall|Wall generator|مولّد الجدران
+wall_generator|s|classic||A|Wall generator|مولّد الجدران|How walls are calculated.|الطريقة التي تُحسب بها الجدران.
+~classic|Classic|كلاسيكي|Constant line width; thin spots are closed with gap fill. Predictable sizes.|عرض خط ثابت، والأماكن الضيقة تُملأ بحشو الفراغات. مقاسات متوقعة.
+~arachne|Arachne|أراكني|Variable line width; better for thin walls, small text and tapering shapes.|عرض خط متغير، وهو أفضل للجدران الرفيعة والكتابة الصغيرة والأشكال المستدقة.
++ إذا اختفت أجزاء رفيعة أو حروف صغيرة بعد التقطيع فجرّب Arachne.|If thin parts or small letters vanish after slicing, try Arachne.
+wall_transition_angle|n|10|°|A if:v.wall_generator=='arachne'|Wall transitioning threshold angle|زاوية الانتقال بين الجدران|Wedges with a larger angle than this do not get extra center walls. Lower values reduce short center walls but may leave gaps.|الأشكال الوتدية ذات الزاوية الأكبر من هذه القيمة لا تحصل على جدران وسطية إضافية. خفضها يقلل الجدران القصيرة لكنه قد يترك فراغات.
+wall_transition_filter_deviation|n|25|%|A if:v.wall_generator=='arachne'|Wall transitioning filter margin|هامش ترشيح الانتقال|Stops the slicer from switching back and forth between one more and one fewer wall.|يمنع التنقل المتكرر بين جدار إضافي وجدار أقل.
+wall_transition_length|n|100|%|A if:v.wall_generator=='arachne'|Wall transition length|طول الانتقال|Space used to split or join walls when their number changes, as a percentage of the nozzle diameter.|المسافة المستخدمة لتقسيم الجدران أو دمجها عند تغير عددها، كنسبة من قطر الفوهة.
+wall_distribution_count|i|1||A if:v.wall_generator=='arachne'|Wall distribution count|عدد الجدران المتأثرة|How many walls, counted from the center, share the width change. Lower values keep the outer walls constant.|عدد الجدران من المركز التي يتوزع عليها تغير العرض. القيم الأقل تُبقي الجدار الخارجي ثابتاً.
+min_bead_width|n|85|%|A if:v.wall_generator=='arachne'|Minimum wall width|أقل عرض للجدار|Width given to features thinner than a normal wall, as a percentage of the nozzle diameter.|العرض الذي يُعطى للأجزاء الأرفع من الجدار الطبيعي، كنسبة من قطر الفوهة.
+min_feature_size|n|25|%|A if:v.wall_generator=='arachne'|Minimum feature size|أصغر تفصيل يُطبع|Features thinner than this are not printed. Thicker ones are widened to the minimum wall width.|الأجزاء الأرفع من هذه القيمة لا تُطبع، والأسمك منها توسّع إلى أقل عرض للجدار.
+@ param_advanced|Advanced|متقدم
+wall_sequence|s|inner wall/outer wall||A|Order of walls|ترتيب الجدران|Order in which inner and outer walls are printed.|ترتيب طباعة الجدران الداخلية والخارجية.
+~inner wall/outer wall|inner/outer|داخلي ثم خارجي|Best overhangs, because the outer wall leans on the inner one.|أفضل للبروزات لأن الجدار الخارجي يستند إلى الداخلي.
+~outer wall/inner wall|outer/inner|خارجي ثم داخلي|Best dimensional accuracy, weaker overhangs.|أفضل لدقة المقاسات وأضعف في البروزات.
+~inner-outer-inner wall|inner wall/outer wall/inner wall|داخلي ثم خارجي ثم داخلي|Clean surface and good accuracy; needs at least 3 walls.|سطح نظيف ودقة جيدة، ويحتاج 3 جدران على الأقل.
+is_infill_first|c|0||A|Print infill first|طباعة الحشو أولاً|Prints infill before walls. The infill pattern may show through the surface.|يطبع الحشو قبل الجدران، وقد يظهر نمط الحشو على السطح.
+bridge_flow|n|1||A|Bridge flow|تدفق الجسور|Amount of plastic for bridges. Slightly below 1, for example 0.9, reduces sagging.|كمية البلاستيك في الجسور. خفضها قليلاً عن 1 مثل 0.9 يقلل التدلي.
+thick_bridges|c|0||A|Thick bridges|جسور سميكة|Prints bridges with thick round strands: more reliable over long spans but rougher.|يطبع الجسور بخيوط سميكة: أكثر موثوقية للمسافات الطويلة لكن شكلها أخشن.
+counterbore_hole_bridging|s|none||A|Bridge counterbore holes|جسور الثقوب الغاطسة|Allows screw holes with a wider recess below to print without supports.|يسمح بطباعة ثقوب البراغي ذات التجويف الأوسع في الأسفل دون دعامات.
+~none|None|بدون|No bridge.|لا يُنشأ جسر.
+~partiallybridge|Partially bridged|جسر جزئي|Bridges only part of the unsupported ring.|يغطي جزءاً من الحلقة غير المدعومة.
+~sacrificiallayer|Sacrificial layer|طبقة قابلة للثقب|Closes the hole with one thin layer that you drill out later.|يغلق الثقب بطبقة رقيقة تثقبها لاحقاً.
+top_one_wall_type|s|all top|||Only one wall on top surfaces|جدار واحد على الأسطح العلوية|Uses a single wall around flat tops, leaving more room for the top pattern and a cleaner look.|يستخدم جداراً واحداً حول الأسطح العلوية المستوية، فتزيد مساحة نمط السطح ويبدو أنظف.
+~not apply|Not apply|عدم التطبيق|Keeps all walls on top.|يُبقي كل الجدران في الأعلى.
+~all top|Top surfaces|كل الأسطح العلوية|Every top surface.|كل الأسطح العلوية.
+~topmost|Topmost surface|السطح الأعلى فقط|Only the highest one.|أعلى سطح فقط.
++ غير مستحسن للأسطح المائلة أو المقببة لأنه يُبرز تدرج الطبقات.|Not recommended on sloped or domed tops, where it makes the stair-stepping worse.
+top_area_threshold|n|200|%|A if:v.top_one_wall_type=='all~top'|Top area threshold|حد مساحة السطح العلوي|Top areas narrower than this percentage of the wall line width keep their normal walls.|الأسطح العلوية الأضيق من هذه النسبة من عرض خط الجدار تحتفظ بجدرانها المعتادة.
+only_one_wall_first_layer|c|0|||Only one wall on first layer|جدار واحد في الطبقة الأولى|Uses one wall on the first layer, so the bottom face shows more of the bottom pattern.|يستخدم جداراً واحداً في الطبقة الأولى، فيظهر نمط السطح السفلي أكثر.
+smooth_speed_discontinuity_area|c|1||A|Smooth speed discontinuity area|تنعيم مناطق تغير السرعة|Adds a gradual speed change where the speed would jump, avoiding visible bands.|يضيف تدرجاً في السرعة عند مواضع تغيرها المفاجئ لتجنب ظهور خطوط على السطح.
+smooth_coefficient|n|4||A if:v.smooth_speed_discontinuity_area=='1'|Smooth coefficient|معامل التنعيم|The smaller the number, the longer the speed transition. 0 disables it.|كلما صغر الرقم طال الانتقال بين السرعتين. القيمة 0 توقفه.
+reduce_crossing_wall|c|0||A|Avoid crossing wall|تجنب عبور الجدران|Travels around walls instead of over them, which reduces blobs and strings but adds travel time.|تلتف الفوهة حول الجدران بدلاً من عبورها، فتقل النتوءات والخيوط لكن يزيد وقت التنقل.
+max_travel_detour_distance|t|0|mm or %|A if:v.reduce_crossing_wall=='1'|Avoid crossing wall - Max detour length|أقصى طول للالتفاف|If the detour is longer than this, the nozzle takes the direct path. 0 means no limit check.|إذا كان الالتفاف أطول من هذه القيمة تسلك الفوهة الطريق المباشر. القيمة 0 تعطّل هذا الحد.
+avoid_crossing_wall_includes_support|c|0||A if:v.reduce_crossing_wall=='1'|Avoid crossing wall - Includes support|تجنب عبور الدعامات أيضاً|Treats supports like walls when planning the detour.|يعامل الدعامات كالجدران عند تخطيط الالتفاف.
+z_direction_outwall_speed_continuous|c|0||A|Smoothing wall speed along Z(experimental)|تنعيم سرعة الجدار على محور Z (تجريبي)|Keeps the outer wall speed similar from layer to layer for an even surface. Print time goes up. Not used in spiral vase mode.|يجعل سرعة الجدار الخارجي متقاربة بين الطبقات للحصول على سطح متجانس. يزيد وقت الطباعة ولا يعمل مع وضع المزهرية.
+## strength|Strength|المتانة
+@ param_wall|Walls|الجدران
+wall_loops|i|2|||Wall loops|عدد حلقات الجدار|Number of outline loops on every layer. Walls add more strength than infill does.|عدد خطوط المحيط في كل طبقة. الجدران تزيد المتانة أكثر مما يزيدها الحشو.
++ 2 للديكور، و3 إلى 4 للقطع الوظيفية، و5 أو أكثر للقطع التي تحمل قوة.|2 for decoration, 3 to 4 for functional parts, 5 or more for loaded parts.
+alternate_extra_wall|c|0||A|Alternate extra wall|جدار إضافي بالتناوب|Adds one extra wall on every other layer, locking walls and infill together at half the cost of a full wall.|يضيف جداراً في طبقة ويتركه في التالية، فيتشابك الجدار مع الحشو بنصف كلفة جدار كامل.
+embedding_wall_into_infill|c|0||A|Embedding the wall into the infill|تضمين الجدار داخل الحشو|Where a region has no wall loops, lets the neighboring wall sink into the infill so the two join firmly.|حيث لا توجد حلقات جدار في منطقة ما، يدخل الجدار المجاور داخل الحشو ليتماسكا بقوة.
+detect_thin_wall|c|0||A en:v.wall_generator=='classic'|Detect thin wall|كشف الجدران الرفيعة|Prints walls too thin for two lines with a single line. The result may be imperfect because the loop is open.|يطبع الجدران التي لا تتسع لخطين بخط واحد. قد لا تكون النتيجة مثالية لأن الحلقة غير مغلقة.
+@ param_shell|Top/bottom shells|القشرة العلوية والسفلية
+top_surface_pattern|p|monotonicline|||Top surface pattern|نمط السطح العلوي|Line pattern of visible top surfaces.|نمط الخطوط على الأسطح العلوية المرئية.
+=solid
+top_surface_density|n|100|%|A|Top surface density|كثافة السطح العلوي|100% is a closed surface. Lower values give a textured, open top for decoration.|100% تعني سطحاً مغلقاً. القيم الأقل تعطي سطحاً مفتوحاً مزخرفاً لأغراض جمالية.
+top_shell_layers|i|5|||Top shell layers|طبقات القشرة العلوية|Number of solid layers on top. More layers hide the infill and prevent small holes (pillowing).|عدد الطبقات المصمتة في الأعلى. زيادتها تخفي الحشو وتمنع الثقوب الصغيرة على السطح.
++ إذا ظهرت ثقوب على السطح فزد العدد أو زد كثافة الحشو.|If the top shows holes, raise this or the infill density.
+top_shell_thickness|n|1|mm||Top shell thickness|سُمك القشرة العلوية|Minimum thickness. If the layers above add up to less, more solid layers are added. 0 disables the check.|أقل سُمك مطلوب. إذا كان مجموع الطبقات أقل منه تُضاف طبقات مصمتة. القيمة 0 تعطّل الشرط.
+top_color_penetration_layers|i|5|||Top paint penetration layers|عمق اللون في الأعلى|How many layers deep a painted color goes below a top surface.|عدد الطبقات التي ينزل إليها اللون المرسوم تحت السطح العلوي.
+bottom_surface_pattern|p|monotonic|||Bottom surface pattern|نمط السطح السفلي|Line pattern of the bottom face, excluding bridges.|نمط خطوط الوجه السفلي ما عدا الجسور.
+=solid
+bottom_surface_density|n|100|%|A|Bottom surface density|كثافة السطح السفلي|Lower values give a textured bottom but weaken bed adhesion.|القيم الأقل تعطي سطحاً سفلياً مزخرفاً لكنها تُضعف الالتصاق.
+bottom_shell_layers|i|3|||Bottom shell layers|طبقات القشرة السفلية|Number of solid layers at the bottom, including the first.|عدد الطبقات المصمتة في الأسفل بما فيها الأولى.
+bottom_shell_thickness|n|0|mm||Bottom shell thickness|سُمك القشرة السفلية|Minimum thickness of the bottom. 0 means only the number of layers counts.|أقل سُمك للقاع. القيمة 0 تعني الاعتماد على عدد الطبقات فقط.
+bottom_color_penetration_layers|i|3|||Bottom paint penetration layers|عمق اللون في الأسفل|How many layers a painted color goes up from a bottom surface.|عدد الطبقات التي يصعد إليها اللون المرسوم من السطح السفلي.
+cross_part_color_penetration|c|1||A|Cross-part color penetration|نفاذ اللون بين الأجزاء|Lets painted color from one part continue into a neighboring part. Off keeps it inside its own part.|يسمح للون المرسوم على جزء بالامتداد إلى الجزء المجاور. عند إيقافه يبقى داخل جزئه.
+internal_solid_infill_pattern|p|zig-zag|||Internal solid infill pattern|نمط الحشو المصمت الداخلي|Pattern of solid layers hidden inside the part.|نمط الطبقات المصمتة المخفية داخل القطعة.
+=solid
+@ param_infill|Sparse infill|الحشو الداخلي
+sparse_infill_density|n|15%|%||Sparse infill density|كثافة الحشو|How much of the inside is filled. 0% is hollow and 100% is solid.|مقدار امتلاء داخل القطعة. 0% تعني فارغة و100% تعني مصمتة.
++ 10 إلى 15% تكفي لمعظم القطع، و25 إلى 40% للقطع الوظيفية. فوق ذلك زد الجدران أولاً.|10 to 15% suits most prints, 25 to 40% functional parts. Beyond that add walls first.
+fill_multiline|i|1|||Fill multiline|خطوط حشو متعددة|Draws each infill line as several lines side by side: thicker, stronger ribs with wider spaces. Works only with some patterns.|يرسم كل خط حشو كعدة خطوط متلاصقة، فتصبح الأضلاع أسمك وأقوى والفراغات أوسع. يعمل مع بعض الأنماط فقط.
+sparse_infill_pattern|p|grid|||Sparse infill pattern|نمط الحشو|Shape of the internal structure. It affects strength, speed, noise and filament use.|شكل البنية الداخلية. يؤثر في المتانة والسرعة والضجيج والاستهلاك.
+=sparse
+locked_skin_infill_pattern|p|crosszag||A if:v.sparse_infill_pattern=='lockedzag'|Skin infill pattern|نمط حشو الطبقة القريبة|Infill pattern near the outside surface.|نمط الحشو القريب من السطح الخارجي.
+=sparse
+locked_skeleton_infill_pattern|p|zigzag||A if:v.sparse_infill_pattern=='lockedzag'|Skeleton infill pattern|نمط حشو الهيكل|Infill pattern of the inner core.|نمط الحشو في اللب الداخلي.
+=sparse
+skin_infill_density|n|15%|%|A if:v.sparse_infill_pattern=='lockedzag'|Skin infill density|كثافة الطبقة القريبة|Infill density near the outside surface.|كثافة الحشو قرب السطح الخارجي.
+skeleton_infill_density|n|15%|%|A if:v.sparse_infill_pattern=='lockedzag'|Skeleton infill density|كثافة الهيكل|Infill density of the core that remains after the skin.|كثافة الحشو في اللب المتبقي بعد الطبقة القريبة.
+skin_infill_depth|n|2|mm|A if:v.sparse_infill_pattern=='lockedzag'|Skin infill depth|عمق الطبقة القريبة|How deep the skin zone reaches from the surface.|مدى امتداد الطبقة القريبة من السطح إلى الداخل.
+infill_lock_depth|n|1|mm|A if:v.sparse_infill_pattern=='lockedzag'|Infill lock depth|عمق التشابك|Overlap between skin and skeleton, which locks them together.|مقدار التداخل بين الطبقة القريبة والهيكل ليتماسكا.
+infill_shift_step|n|0.4|mm|A if:['crosszag','lockedzag'].includes(v.sparse_infill_pattern)|Infill shift step|إزاحة الحشو بين الطبقات|Shifts the infill a little on each layer to make a crossed texture.|يزيح الحشو قليلاً في كل طبقة لتكوين نسيج متقاطع.
+infill_rotate_step|n|0|°|A if:v.sparse_infill_pattern=='zigzag'|Infill rotate step|تدوير الحشو بين الطبقات|Rotates the infill a little on each layer to make a crossed texture.|يدير الحشو قليلاً في كل طبقة لتكوين نسيج متقاطع.
+symmetric_infill_y_axis|c|0||A if:['zigzag','crosszag','lockedzag'].includes(v.sparse_infill_pattern)|Symmetric infill y axis|حشو متناظر حول Y|Mirrors the infill on one of two symmetric parts, so both have matching textures.|يعكس الحشو في أحد جزأين متناظرين ليتطابق مظهرهما.
+sparse_infill_lattice_angle_1|n|-45|°|A if:v.sparse_infill_pattern=='2dlattice'|Lattice angle 1|زاوية الشبكة 1|Tilt of the first set of lattice lines from vertical.|ميل المجموعة الأولى من خطوط الشبكة عن الوضع العمودي.
+sparse_infill_lattice_angle_2|n|45|°|A if:v.sparse_infill_pattern=='2dlattice'|Lattice angle 2|زاوية الشبكة 2|Tilt of the second set of lattice lines from vertical.|ميل المجموعة الثانية من خطوط الشبكة عن الوضع العمودي.
+sparse_infill_anchor|t|400%|mm or %|A|Length of sparse infill anchor|طول تثبيت الحشو|Infill lines end with a short segment along the wall so they bond to it. This is the length of that segment. A percentage is relative to the infill line width.|ينتهي خط الحشو بمقطع قصير يلاصق الجدار ليتماسك معه، وهذا طول المقطع. النسبة تُحسب من عرض خط الحشو.
+sparse_infill_anchor_max|t|20|mm or %|A|Maximum length of sparse infill anchor|أقصى طول لتثبيت الحشو|Two neighboring infill lines are joined along the wall only if the joint is shorter than this. 0 disables anchoring.|يُوصل خطا حشو متجاوران بمحاذاة الجدار فقط إذا كانت الوصلة أقصر من هذه القيمة. القيمة 0 تلغي التثبيت.
+@ param_advanced|Advanced|متقدم
+infill_wall_overlap|n|15%|%|A|Infill/Wall overlap|تداخل الحشو مع الجدار|How far infill reaches into the wall. More overlap bonds better, but too much shows on the outside.|مدى دخول الحشو في الجدار. زيادته تقوّي التماسك، لكن الإفراط يظهر على السطح الخارجي.
+infill_direction|n|45|°|A|Infill direction|اتجاه الحشو|Starting angle of the infill lines.|زاوية بداية خطوط الحشو.
+bridge_angle|n|0|°|A|Bridge direction|اتجاه الجسور|0 lets the slicer choose. Any other value forces that angle; use 180 for a true zero.|القيمة 0 تترك الاختيار للبرنامج، وأي قيمة أخرى تفرض الزاوية. استخدم 180 إذا أردت الزاوية صفر فعلاً.
+minimum_sparse_infill_area|n|15|mm²|A|Minimum sparse infill threshold|أصغر مساحة للحشو|Infill areas smaller than this become solid, which strengthens small sections.|المساحات الأصغر من هذه القيمة تُطبع مصمتة، فتقوى المقاطع الصغيرة.
+infill_combination|c|0||A|Infill combination|دمج طبقات الحشو|Prints the infill of several layers at once as a thicker line to save time. Walls keep the normal layer height.|يطبع حشو عدة طبقات دفعة واحدة بخط أسمك لتوفير الوقت، وتبقى الجدران على ارتفاعها المعتاد.
+detect_narrow_internal_solid_infill|c|1||A|Detect narrow internal solid infill|كشف الحشو المصمت الضيق|Uses a concentric pattern in narrow solid areas, avoiding fast shaking back and forth.|يستخدم نمطاً متحد المركز في المناطق المصمتة الضيقة لتجنب الاهتزاز السريع ذهاباً وإياباً.
+sub_top_surface_pattern|p|monotonic||A|Sub-top surface pattern|نمط الطبقة تحت السطح|Pattern of the solid layer right under a visible top. Its lines can show through, so a monotonic pattern is smoothest.|نمط الطبقة المصمتة تحت السطح المرئي مباشرة. قد تظهر خطوطها على السطح، لذلك النمط أحادي الاتجاه هو الأنعم.
+=solid
+ensure_vertical_shell_thickness|s|enabled||A|Ensure vertical shell thickness|ضمان سُمك القشرة العمودي|Adds solid infill near sloped surfaces so that the shell keeps its thickness.|يضيف حشواً مصمتاً قرب الأسطح المائلة ليحافظ على سُمك القشرة.
+~disabled|Disabled|معطّل|No extra infill; slopes may show holes.|بدون إضافة، وقد تظهر ثقوب في الأسطح المائلة.
+~partial|Partial|جزئي|Adds less; saves filament.|يضيف كمية أقل ويوفر الفيلامنت.
+~enabled|Enabled|مفعّل|Full protection.|حماية كاملة.
+detect_floating_vertical_shell|c|1||A|Detect floating vertical shells|كشف القشرة العائمة|Finds shell lines printed over air and slows them to bridge speed.|يكتشف خطوط القشرة المطبوعة فوق فراغ ويبطئها إلى سرعة الجسور.
+sparse_infill_filament|f|0||A|Sparse infill filament|فيلامنت الحشو|Filament used for infill. Default means the object's filament.|الفيلامنت المستخدم للحشو. Default يعني فيلامنت المجسم نفسه.
+solid_infill_filament|f|0||A|Solid infill filament|فيلامنت الحشو المصمت|Filament used for solid infill.|الفيلامنت المستخدم للحشو المصمت.
+wall_filament|f|0||A|Walls filament|فيلامنت الجدران|Filament used for walls. Different filaments for walls and infill cause a change on almost every layer.|الفيلامنت المستخدم للجدران. اختلاف فيلامنت الجدران عن الحشو يسبب تبديلاً في كل طبقة تقريباً.

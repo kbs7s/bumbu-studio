@@ -1,0 +1,69 @@
+# group|EN|AR
+# id|icon|EN|AR|EN desc|AR desc
+@tb|Toolbar|شريط الأدوات
+t_add|toolbar_open|Add [Ctrl+I]|إضافة|Imports a model: 3MF, STL, STEP, OBJ, AMF or SVG.|يستورد مجسماً بصيغة 3MF أو STL أو STEP أو OBJ أو AMF أو SVG.
+t_plate|toolbar_add_plate|Add plate|إضافة سطح|Adds another build plate to the project. Each plate is a separate print.|يضيف سطح طباعة آخر إلى المشروع. كل سطح مهمة طباعة منفصلة.
+t_orient|toolbar_orient|Auto Orient|توجيه تلقائي|Turns the model to the position that needs the fewest supports.|يدير المجسم إلى الوضع الذي يحتاج أقل دعامات.
+t_arrange|toolbar_arrange|Arrange|ترتيب|Spreads objects over the plate without overlaps.|يوزّع المجسمات على السطح دون تداخل.
+t_vlh|toolbar_variable_layer_height|Variable layer height|ارتفاع طبقة متغير|Uses thin layers on curves and thick ones on straight areas. Saves time and keeps curves smooth.|يستخدم طبقات رفيعة عند المنحنيات وسميكة في المناطق المستقيمة، فيوفر الوقت ويحفظ النعومة.
+t_move|toolbar_move|Move [M]|تحريك|Moves the object with arrows or exact X, Y, Z values.|يحرّك المجسم بالأسهم أو بقيم X وY وZ دقيقة.
+t_rotate|toolbar_rotate|Rotate [R]|تدوير|Turns the object around any axis.|يدير المجسم حول أي محور.
+t_scale|toolbar_scale|Scale [S]|تغيير الحجم|Resizes by percentage or to an exact size in mm.|يغيّر الحجم بنسبة مئوية أو بمقاس دقيق بالمليمتر.
+t_flat|toolbar_flatten|Lay on Face [F]|وضع على وجه|Click a flat face to put it down on the plate.|انقر وجهاً مستوياً ليصبح على سطح الطباعة.
+t_cut|toolbar_cut|Cut [C]|قص|Cuts the model in two, with optional pins to join the halves.|يقص المجسم إلى جزأين، مع إمكانية إضافة أوتاد لوصلهما.
+t_bool|toolbar_meshboolean|Mesh Boolean|عمليات المجسمات|Joins, subtracts or intersects two objects.|يجمع مجسمين أو يطرح أحدهما من الآخر أو يستخرج الجزء المشترك.
+t_asm|toolbar_assemble|Assemble [Y]|تجميع|Aligns parts by picking matching faces or points.|يحاذي الأجزاء باختيار وجوه أو نقاط متقابلة.
+t_text|toolbar_text|Text Shape|نص|Adds raised or engraved text to a surface.|يضيف نصاً بارزاً أو محفوراً على سطح.
+t_color|mmu_segmentation|Color Painting [N]|تلوين|Paints parts of the model with the project filaments. Many color changes add waste and time.|يلوّن أجزاء المجسم بفيلامنتات المشروع. كثرة تبديل الألوان تزيد الهدر والوقت.
+t_supp|toolbar_support|Supports Painting [L]|رسم الدعامات|Marks where supports must go and where they are forbidden.|يحدد أماكن الدعامات الإلزامية والأماكن الممنوعة.
+t_seam|toolbar_seam|Seam painting [P]|رسم الدرزة|Marks where the seam should or should not go.|يحدد المكان المفضّل أو الممنوع لخط الالتقاء.
+t_brim|toolbar_brimears|Brim Ears [E]|آذان التثبيت|Places small discs on corners to stop them lifting.|يضع أقراصاً صغيرة عند الزوايا لمنع ارتفاعها.
+t_fuzzy|toolbar_fuzzyskin|Fuzzy skin Painting [H]|رسم الملمس الخشن|Paints the areas that get the rough texture.|يحدد المناطق التي تحصل على الملمس الخشن.
+t_spo|split_objects|Split to Objects|تقسيم إلى مجسمات|Splits separate pieces into independent objects.|يفصل القطع غير المتصلة إلى مجسمات مستقلة.
+t_spp|split_parts|Split to Parts|تقسيم إلى أجزاء|Splits separate pieces into parts of one object, each with its own color or settings.|يفصل القطع إلى أجزاء ضمن مجسم واحد، ولكل جزء لون أو إعدادات خاصة.
+t_meas|toolbar_measure|Measure [U]|قياس|Measures distance, angle and diameter on the model.|يقيس المسافة والزاوية والقطر على المجسم.
+t_over|toolbar_assembly|Overview|نظرة عامة|Shows how all parts of the project fit together. It does not change the plate.|يعرض أجزاء المشروع مجمّعة معاً دون تغيير السطح.
+@pl|Plate buttons|أزرار السطح
+p_name|plate_name_edit|Edit plate name|تسمية السطح|Gives the plate its own name.|يعطي السطح اسماً خاصاً.
+p_del|plate_close|Delete plate|حذف السطح|Removes the plate from the project. Not available when there is only one.|يحذف السطح من المشروع. لا يعمل إذا كان السطح الوحيد.
+p_orient|plate_orient|Auto-orient objects on this plate|توجيه مجسمات السطح|Finds the best orientation for every object on this plate only.|يختار أفضل وضع لكل مجسم على هذا السطح فقط.
+p_arr|plate_arrange|Arrange objects on this plate|ترتيب مجسمات السطح|Rearranges objects on this plate only.|يعيد ترتيب المجسمات على هذا السطح فقط.
+p_lock|plate_unlocked|Lock plate|قفل السطح|Protects the plate from automatic arranging and orienting.|يحمي السطح من الترتيب والتوجيه التلقائي.
+p_set|plate_settings|Plate settings|إعدادات السطح|Plate type, print sequence, spiral mode and first layer color order for this plate only.|نوع السطح وتسلسل الطباعة ووضع المزهرية وترتيب ألوان الطبقة الأولى لهذا السطح فقط.
+@top|Title bar and tabs|الشريط العلوي والتبويبات
+u_file||File|ملف|New, open, save, import, export, publish to MakerWorld, manage presets in batch, quit.|جديد وفتح وحفظ واستيراد وتصدير ونشر على MakerWorld وإدارة الإعدادات دفعة واحدة وخروج.
+u_menu||Menu arrow|سهم القائمة|Opens Edit, View, Preferences (Ctrl+P) and Help.|يفتح Edit وView وPreferences (Ctrl+P) وHelp.
+u_save||Save [Ctrl+S]|حفظ|Saves models, colors and all settings in one 3MF file.|يحفظ المجسمات والألوان وكل الإعدادات في ملف 3MF واحد.
+u_undo||Undo [Ctrl+Z]|تراجع|Reverses the last change.|يلغي آخر تغيير.
+u_redo||Redo [Ctrl+Y]|إعادة|Brings back what you undid.|يعيد ما ألغيته.
+u_home||Home|الرئيسية|Recent projects, MakerWorld models, MakerLab tools and print history.|المشاريع الأخيرة ومجسمات MakerWorld وأدوات MakerLab وسجل الطباعة.
+u_prepare||Prepare|التحضير|Where you place models and choose settings. This site reproduces this page.|هنا تضع المجسمات وتختار الإعدادات. هذا الموقع يحاكي هذه الصفحة.
+u_preview||Preview|المعاينة|Shows the sliced result layer by layer, with time, weight and colors. Check the first layer and supports here before printing.|يعرض نتيجة التقطيع طبقة بطبقة مع الوقت والوزن والألوان. افحص هنا الطبقة الأولى والدعامات قبل الطباعة.
+u_device||Device|الجهاز|Live camera, temperatures, fans, AMS contents, printer files and error messages.|الكاميرا المباشرة والحرارة والمراوح ومحتويات AMS وملفات الطابعة ورسائل الأخطاء.
+u_project||Project|المشروع|Description, pictures and instructions stored with the project file.|الوصف والصور والتعليمات المحفوظة مع ملف المشروع.
+u_calib||Calibration|المعايرة|Tests that find the right flow ratio, pressure advance and other values for a filament.|اختبارات لإيجاد نسبة التدفق وPressure advance وقيم أخرى مناسبة للفيلامنت.
+u_filman||Filament Manager|مدير الفيلامنت|List of your spools and what remains on each.|قائمة ببكراتك والكمية المتبقية في كل منها.
+u_slice||Slice plate|تقطيع السطح|Turns the model into printer instructions using the current settings. The arrow also offers Slice all, for every plate.|يحوّل المجسم إلى أوامر للطابعة حسب الإعدادات الحالية. السهم يعرض أيضاً Slice all لكل الأسطح.
+u_print||Print plate|طباعة السطح|Sends the sliced plate to the printer. Available after slicing. The arrow also offers sending or exporting the file.|يرسل السطح المقطّع إلى الطابعة، ويتاح بعد التقطيع. السهم يعرض أيضاً إرسال الملف أو تصديره.
+@pn|Printer panel|لوحة الطابعة
+n_printer||Printer|الطابعة|Printer preset. Click the pencil to open Printer settings.|إعداد الطابعة. انقر القلم لفتح إعدادات الطابعة.
+n_psel||Printer selection|اختيار الطابعات|The gear chooses which printer models appear in the list.|يحدد زر الترس طرازات الطابعات التي تظهر في القائمة.
+n_bed||Plate type|نوع سطح الطباعة|Must match the plate that is really in the printer, because the bed temperature depends on it.|يجب أن يطابق السطح الموجود فعلاً في الطابعة، لأن حرارة السطح تعتمد عليه.
+n_sync||Sync info|مزامنة المعلومات|Reads the nozzle and AMS filaments from the connected printer.|يقرأ نوع الفوهة وفيلامنتات AMS من الطابعة المتصلة.
+n_dia||Nozzle diameter|قطر الفوهة|0.2 for tiny detail, 0.4 for general use, 0.6 and 0.8 for large fast prints. Changing it loads a different set of presets.|0.2 للتفاصيل الدقيقة، و0.4 للاستخدام العام، و0.6 و0.8 للقطع الكبيرة السريعة. تغييره يحمّل مجموعة إعدادات مختلفة.
+n_flow||Nozzle flow|تدفق الفوهة|Standard or High Flow. High Flow melts plastic faster, so speeds rise. Choose what is really installed.|Standard أو High Flow. فوهة High Flow تصهر البلاستيك أسرع فترتفع السرعات. اختر ما هو مركّب فعلاً.
+@fl|Filament panel|لوحة الفيلامنت
+f_slot||Filament slot|خانة الفيلامنت|Number, color and preset of one project filament. Click the color to change it and the dots to edit settings.|رقم ولون وإعداد فيلامنت واحد في المشروع. انقر اللون لتغييره والنقاط لتعديل إعداداته.
+f_add||Add / remove filament|إضافة أو حذف فيلامنت|Plus adds a filament to the project; minus removes the last one.|زر الزائد يضيف فيلامنتاً إلى المشروع والناقص يحذف الأخير.
+f_purge||Purging volumes|كميات التفريغ|Table of how much plastic is pushed out for each color change. Dark to light needs the most.|جدول كمية البلاستيك المدفوعة عند كل تبديل لون. التحول من الداكن إلى الفاتح يحتاج أكبر كمية.
+f_ams||Sync filaments with AMS|مزامنة مع AMS|Copies the colors and types loaded in the AMS.|ينسخ الألوان والأنواع الموجودة في AMS.
+f_set||Filament selection|اختيار الفيلامنتات|Chooses which filament presets appear in the lists, and creates custom ones.|يحدد إعدادات الفيلامنت التي تظهر في القوائم، وينشئ إعدادات مخصصة.
+f_mix||Add Mixed Filament|إضافة فيلامنت ممزوج|Creates a new color by alternating two or more filaments in thin layers.|ينشئ لوناً جديداً بالتناوب بين فيلامنتين أو أكثر في طبقات رفيعة.
+@pc|Process panel|لوحة العملية
+c_scope||Global / Objects|عام / المجسمات|Global settings apply to everything. Objects lists each object so you can give it its own settings.|Global يطبّق الإعدادات على الكل. Objects يعرض كل مجسم لتعطيه إعدادات خاصة به.
+c_adv||Advanced|متقدم|Shows all settings, including the Speed tab. Off shows only the common ones.|يُظهر كل الإعدادات ومنها تبويب Speed. عند إيقافه تظهر الإعدادات الشائعة فقط.
+c_list||Object settings table|جدول إعدادات المجسمات|Compares and edits the settings of all objects in one table.|يقارن إعدادات كل المجسمات ويعدّلها في جدول واحد.
+c_cmp||Compare presets|مقارنة الإعدادات|Shows the differences between two presets.|يعرض الفروق بين إعدادين.
+c_preset||Process preset|إعداد العملية|A ready set of values. The number is the layer height; after @ comes the printer.|مجموعة قيم جاهزة. الرقم هو ارتفاع الطبقة وبعد @ اسم الطابعة.
+c_save||Save preset|حفظ الإعداد|Stores your changes as a new preset. System presets cannot be overwritten.|يحفظ تغييراتك كإعداد جديد. لا يمكن الكتابة فوق إعدادات النظام.
+c_search||Search in preset|بحث في الإعدادات|Finds a setting by name.|يجد أي إعداد باسمه.

@@ -1,0 +1,54 @@
+=solid
+concentric|Concentric|متحد المركز|Lines follow the outline inward. Good for round parts.|خطوط تتبع الحدود نحو الداخل. مناسب للأشكال الدائرية.|param_concentric
+zig-zag|Rectilinear|خطوط مستقيمة|Straight lines back and forth. Fast.|خطوط مستقيمة ذهاباً وإياباً. سريع.|param_rectilinear
+monotonic|Monotonic|أحادي الاتجاه|All lines in one order, giving an even shine.|كل الخطوط بترتيب واحد فيتجانس اللمعان.|param_monotonic
+monotonicline|Monotonic line|خطوط أحادية الاتجاه|Separate lines all in one direction. Most even surface.|خطوط منفصلة باتجاه واحد. أكثر الأسطح تجانساً.|param_monotonicline
+globalmonotonicline|Global monotonic line|أحادي الاتجاه الشامل|Keeps one line order across the whole layer.|يحافظ على ترتيب واحد للخطوط في الطبقة كلها.|param_globalmonotonicline
+alignedrectilinear|Aligned Rectilinear|مستقيم متحاذٍ|Lines have the same direction on every layer.|الخطوط بنفس الاتجاه في كل الطبقات.|param_alignedrectilinear
+hilbertcurve|Hilbert Curve|منحنى هيلبرت|Maze-like decorative path. Slow.|مسار زخرفي يشبه المتاهة. بطيء.|param_hilbertcurve
+archimedeanchords|Archimedean Chords|حلزون أرخميدس|Spiral from the center; attractive on round tops.|حلزون من المركز، جميل على الأسطح الدائرية.|param_archimedeanchords
+octagramspiral|Octagram Spiral|حلزون نجمي|Star-shaped spiral, decorative.|حلزون نجمي زخرفي.|param_octagramspiral
+=sparse
+concentric|Concentric|متحد المركز|Follows the outline. Flexible parts and TPU.|يتبع الحدود. للقطع المرنة وTPU.|param_concentric
+zig-zag|Rectilinear|خطوط مستقيمة|Lines cross at 90° between layers. Simple and fast.|خطوط تتعامد بين الطبقات. بسيط وسريع.|param_rectilinear
+grid|Grid|شبكي|Crossing lines in the same layer. Fast; the nozzle may tap the crossings.|خطوط متقاطعة في نفس الطبقة. سريع لكن الفوهة قد تلامس التقاطعات.|param_grid
+line|Line|خطوط|Loose zigzag lines. Fast, weak.|خطوط متعرجة خفيفة. سريع وضعيف.|param_line
+cubic|Cubic|مكعبي|Tilted cubes; similar strength in all directions.|مكعبات مائلة بمتانة متقاربة في كل الاتجاهات.|param_cubic
+triangles|Triangles|مثلثات|Stiff against sideways forces.|صلب ضد القوى الجانبية.|param_triangles
+tri-hexagon|Tri-hexagon|مثلثات وسداسيات|Strong mix of triangles and hexagons.|مزيج قوي من المثلثات والسداسيات.|param_tri-hexagon
+gyroid|Gyroid|جايرويد|Wavy, no crossings, equal strength in all directions. Best all-round choice.|متموج بلا تقاطعات ومتانته متساوية في كل الاتجاهات. أفضل اختيار عام.|param_gyroid
+honeycomb|Honeycomb|خلية نحل|Strong but slow and uses more plastic.|قوي لكنه بطيء ويستهلك أكثر.|param_honeycomb
+adaptivecubic|Adaptive Cubic|مكعبي متكيف|Dense near walls, loose in the middle. Saves plastic in large parts.|كثيف قرب الجدران وخفيف في الوسط. يوفر في القطع الكبيرة.|param_adaptivecubic
+alignedrectilinear|Aligned Rectilinear|مستقيم متحاذٍ|Same line direction on every layer.|نفس اتجاه الخطوط في كل طبقة.|param_alignedrectilinear
+3dhoneycomb|3D Honeycomb|خلية نحل ثلاثية|Honeycomb that changes with height.|خلية نحل تتغير مع الارتفاع.|param_3dhoneycomb
+hilbertcurve|Hilbert Curve|منحنى هيلبرت|Maze-like path. Slow.|مسار يشبه المتاهة. بطيء.|param_hilbertcurve
+archimedeanchords|Archimedean Chords|حلزون أرخميدس|Spiral; easy to pour liquid through.|حلزون يسهل ملؤه بالسوائل.|param_archimedeanchords
+octagramspiral|Octagram Spiral|حلزون نجمي|Star-shaped spiral.|حلزون نجمي.|param_octagramspiral
+supportcubic|Support Cubic|مكعبي داعم|Dense only under top surfaces.|كثيف تحت الأسطح العلوية فقط.|param_supportcubic
+lightning|Lightning|برق|Branches only where the top needs support. Least plastic, almost no strength.|أغصان فقط حيث يحتاج السطح دعماً. أقل استهلاك وبلا متانة تقريباً.|param_lightning
+crosshatch|Cross Hatch|تقاطع متدرج|Direction turns gradually; quiet and even strength.|يتغير الاتجاه تدريجياً: هادئ ومتوازن المتانة.|param_crosshatch
+zigzag|Zig Zag|متعرج|One continuous line; steady flow.|خط واحد متصل بتدفق ثابت.|param_zigzag
+crosszag|Cross Zag|متعرج متقاطع|Zig Zag shifted on each layer to make a texture.|متعرج يُزاح في كل طبقة لتكوين نسيج.|param_crosszag
+lockedzag|Locked Zag|متعرج متشابك|Different fill near the surface and in the core, locked together.|حشو مختلف قرب السطح وفي اللب مع تشابك بينهما.|param_lockedzag
+2dlattice|2D Lattice|شبكة ثنائية|Light lattice with adjustable angles.|شبكة خفيفة بزوايا قابلة للضبط.|param_2dlattice
+=supbase
+default|Default|افتراضي|Chosen from the support type.|يُختار حسب نوع الدعامة.|
+rectilinear|Rectilinear|خطوط مستقيمة|Easy to remove.|سهل الإزالة.|param_rectilinear
+rectilinear-grid|Rectilinear grid|شبكة مستقيمة|Stronger, harder to remove.|أقوى وأصعب في الإزالة.|param_rectilinear-grid
+honeycomb|Honeycomb|خلية نحل|Strong support body.|جسم دعامة قوي.|param_honeycomb
+lightning|Lightning|برق|Least plastic.|أقل استهلاك.|param_lightning
+hollow|Hollow|مجوف|Walls only.|جدران فقط.|param_hollow
+=supif
+auto|Default|افتراضي|Chosen by the slicer.|يختاره البرنامج.|
+rectilinear|Rectilinear|خطوط مستقيمة|Easy to peel off.|سهل النزع.|param_rectilinear
+concentric|Concentric|متحد المركز|Follows the outline.|يتبع الحدود.|param_concentric
+rectilinear_interlaced|Rectilinear Interlaced|مستقيم متداخل|Alternates direction for a flatter interface.|يتناوب الاتجاه لواجهة أكثر استواءً.|param_rectilinear_interlaced
+grid|Grid|شبكي|Crossing lines.|خطوط متقاطعة.|param_grid
+=ovh
+0%|0%|0%|Every outer wall.|كل الجدران الخارجية.|
+10%|10%|10%|||
+25%|25%|25%|||
+50%|50%|50%|||
+75%|75%|75%|||
+95%|95%|95%|Only bridges and nearly full overhangs.|الجسور والبروزات شبه الكاملة فقط.|
+100%|100%|100%|||

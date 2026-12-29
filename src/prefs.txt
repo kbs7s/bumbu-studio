@@ -1,0 +1,90 @@
+## pf_general|General|عام
+@ |General Settings|إعدادات عامة
+pf_lang|s|en|||Language|اللغة|Language of the program. Changing it restarts Bambu Studio. Version 2.9.2 has no Arabic interface.|لغة البرنامج. تغييرها يعيد تشغيل Bambu Studio. الإصدار 2.9.2 لا يتضمن واجهة عربية.
+~en|English|الإنكليزية||
+~tr|Turkish|التركية||
+~fr|French|الفرنسية||
+~de|German|الألمانية||
+~more|Other languages|لغات أخرى||
+pf_region|s|ap|||Login Region|منطقة تسجيل الدخول|Which Bambu cloud your account uses. Changing it signs you out, and the printer must be in the same region.|خادم بامبو الذي يستخدمه حسابك. تغييره يسجّل خروجك، ويجب أن تكون الطابعة في نفس المنطقة.
+~cn|Chinese Mainland|البر الصيني||
+~ap|Asia-Pacific|آسيا والمحيط الهادئ||
+~eu|Europe|أوروبا||
+~na|North America|أمريكا الشمالية||
+~ot|Others|أخرى||
+pf_units|s|m|||Units|الوحدات|Units shown for size and weight.|وحدات عرض المقاسات والوزن.
+~m|Metric (mm, g)|متري (مم، غ)||
+~i|Imperial (in, oz)|إمبراطوري (إنش، أونصة)||
+pf_flush|s|all|||Auto Calculate Flush Volume|حساب كمية التفريغ تلقائياً|When the purge amounts between colors are recalculated.|متى يُعاد حساب كميات التفريغ بين الألوان.
+~all|All related changes|كل التغييرات المرتبطة|When color, type or configuration changes.|عند تغيير اللون أو النوع أو الإعدادات.
+~color|When color changes|عند تغيير اللون|Only when colors are edited or synced.|عند تعديل الألوان أو مزامنتها فقط.
+~off|Turn off auto calculate|إيقاف الحساب التلقائي|Keeps your values until you recalculate.|يُبقي قيمك حتى تعيد الحساب بنفسك.
+pf_dark|c|0|||Enable dark mode|الوضع الداكن|Dark colors for the interface.|ألوان داكنة للواجهة.
+pf_single|c|0|||Keep only one Bambu Studio instance|نافذة واحدة فقط|Opening a file reuses the running window instead of starting another copy.|فتح ملف يستخدم النافذة المفتوحة بدلاً من تشغيل نسخة ثانية.
+pf_filman|c|1|||Filament Manager (Takes effect after restarting Studio)|مدير الفيلامنت (يعمل بعد إعادة التشغيل)|Shows the Filament Manager tab at the top, where you track your spools.|يُظهر تبويب Filament Manager في الأعلى لمتابعة بكراتك.
+pf_multidev|c|0|||Multi-device Management (Takes effect after restarting Studio).|إدارة عدة طابعات (يعمل بعد إعادة التشغيل)|Send one job to several printers and manage them together.|إرسال مهمة واحدة إلى عدة طابعات وإدارتها معاً.
+pf_beta|c|1|||Support beta version update.|تلقي النسخ التجريبية|Also offers beta versions, which may have bugs.|يعرض عليك النسخ التجريبية أيضاً، وقد تحتوي أخطاء.
+pf_uxp|c|1|||Join the User Experience Improvement Program.|برنامج تحسين تجربة المستخدم|Sends usage data to Bambu Lab. Turn it off if you prefer not to share.|يرسل بيانات الاستخدام إلى Bambu Lab. أوقفه إذا كنت لا ترغب بالمشاركة.
+pf_dl|t|C:\Downloads|||Download path|مجلد التنزيل|Folder for models downloaded from MakerWorld.|مجلد المجسمات المنزّلة من MakerWorld.
+## pf_user|User|المستخدم
+@ |User Settings|إعدادات المستخدم
+pf_time|s|12|||time format for print progress|صيغة الوقت في تقدم الطباعة|How the finish time is shown.|طريقة عرض وقت انتهاء الطباعة.
+~12|12-hour|12 ساعة||
+~24|24-hour|24 ساعة||
+pf_plate|c|1|||Auto plate type|تذكر نوع السطح|Remembers the last build plate used with each printer model.|يتذكر آخر سطح طباعة استخدمته مع كل طراز طابعة.
+pf_live|c|0|||Keep liveview when printing.|إبقاء البث المباشر أثناء الطباعة|Live camera normally pauses after 15 idle minutes. This keeps it running.|يتوقف بث الكاميرا عادة بعد 15 دقيقة من الخمول. هذا الخيار يُبقيه يعمل.
+pf_transfer|c|1|||Automatically transfer modified value when switching process and filament presets|نقل القيم المعدّلة عند تبديل الإعداد|Carries your edits to the new preset without asking. When off, a window asks each time.|ينقل تعديلاتك إلى الإعداد الجديد دون سؤال. عند إيقافه تظهر نافذة تسأل كل مرة.
+pf_tower|c|1|||Automatically optimize wipe tower placement|تحسين مكان البرج تلقائياً|Places the prime tower in its best position.|يضع برج التهيئة في أفضل مكان.
+pf_sync|c|1|||Auto sync user presets (Printer/Filament/Process)|مزامنة إعداداتك تلقائياً|Saves your own presets to the cloud, so they appear on your other computers.|يحفظ إعداداتك الخاصة في السحابة فتظهر على أجهزتك الأخرى.
+pf_sysup|c|1|||Auto check for system presets updates|فحص تحديثات إعدادات النظام|Looks for new official presets at startup.|يبحث عن إعدادات رسمية جديدة عند بدء التشغيل.
+pf_accounts|c|1|||Auto-fill previously logged-in accounts.|تعبئة الحسابات السابقة|Suggests accounts used before on the login page. Turn it off on a shared computer.|يقترح الحسابات المستخدمة سابقاً في صفحة الدخول. أوقفه على جهاز مشترك.
+## pf_3d|3D|العرض ثلاثي الأبعاد
+@ |3D Settings|إعدادات العرض
+pf_overview|s|auto|||Display overview|عرض الأسطح البارزة|Highlights overhangs in the 3D view.|يُبرز البروزات في العرض ثلاثي الأبعاد.
+~auto|Auto|تلقائي||
+pf_grab|n|1.5|||Grabber scale|حجم مقابض التحكم|Size of the handles in Move, Rotate and Scale.|حجم مقابض أدوات التحريك والتدوير والتحجيم.
+pf_tip|t|0.0 / 0.0|||Tooltip offset|إزاحة التلميح|Moves tooltips away from large mouse pointers.|يبعد التلميحات عن مؤشر الفأرة الكبير.
+pf_tb|s|c|||Toolbar Style|نمط شريط الأدوات|Whether the toolbar folds when there is little space.|هل ينطوي شريط الأدوات عند ضيق المساحة.
+~c|Collapsible|قابل للطي||
+~u|Uncollapsible|غير قابل للطي||
+pf_shells|c|1|||Always show shells in preview|إظهار الهيكل في المعاينة|Shows a transparent outline of the model in Preview. Slice again after changing it.|يعرض شكل المجسم شفافاً في المعاينة. أعد التقطيع بعد تغييره.
+pf_objcol|c|0|||Show Objects color scheme in preview|تلوين المعاينة حسب المجسم|Adds a mode that colors toolpaths by object.|يضيف وضعاً يلوّن المسارات حسب المجسم.
+pf_thermal|c|1|||Show Thermal Preconditioning Area|إظهار منطقة التهيئة الحرارية|Warns if a model leaves the preheated zone, on printers that have one.|ينبهك إذا خرج المجسم عن المنطقة المسخّنة في الطابعات التي تدعمها.
+pf_remcol|c|0|||Remember last used color scheme|تذكر آخر نظام ألوان|Reopens Preview with the last color mode.|يفتح المعاينة بآخر نظام ألوان استخدمته.
+pf_lod|c|1|||Improve rendering performance by lod|تحسين أداء العرض|Simplifies small models on screen for smoother movement. Printing is not affected.|يبسّط المجسمات الصغيرة على الشاشة لحركة أسلس، ولا يؤثر في الطباعة.
+pf_adv|c|1|||Enable advanced gcode viewer|عارض G-code متقدم|Uses the newer, faster toolpath viewer.|يستخدم عارض المسارات الأحدث.
+pf_fs|c|1|||Open full screen camera view on active monitor only.|الكاميرا بملء شاشة واحدة|Full screen camera opens only on the monitor that holds Bambu Studio.|تُفتح الكاميرا بملء الشاشة على الشاشة التي فيها Bambu Studio فقط.
+@ |Mouse Settings|إعدادات الفأرة
+pf_zoom|c|1|||Zoom to mouse position|التكبير نحو المؤشر|Zooms toward the pointer, not the window center.|يكبّر نحو مؤشر الفأرة بدلاً من وسط النافذة.
+pf_rev|c|0|||Reverse direction of zoom with mouse wheel|عكس اتجاه عجلة الفأرة|Swaps zoom in and out.|يعكس التكبير والتصغير.
+pf_drag|c|1|||Drag with left mouse button to move|السحب بالزر الأيسر|The left button drags models. When off, it only selects.|يحرّك الزر الأيسر المجسمات. عند إيقافه يحدد فقط.
+pf_rot|s|m|||Mouse rotation sensitivity|حساسية التدوير|How fast the view turns with the mouse.|سرعة دوران العرض مع الفأرة.
+~l|Low|منخفضة||
+~m|Medium|متوسطة||
+~h|High|عالية||
+@ |Import Settings|إعدادات الاستيراد
+pf_step|c|1|||Show the step mesh parameter setting dialog.|نافذة دقة ملفات STEP|Asks how fine the mesh should be when opening a STEP file.|تسألك عن دقة الشبكة عند فتح ملف STEP.
+pf_svg|c|1|||Import a single SVG and split it|استيراد SVG وتقسيمه|Splits an SVG into separate parts.|يقسم ملف SVG إلى أجزاء منفصلة.
+pf_gamma|c|0|||Enable gamma correction for the imported obj file|تصحيح ألوان ملفات OBJ|Corrects colors that look too dark or pale in OBJ files.|يصحح الألوان التي تبدو داكنة أو باهتة في ملفات OBJ.
+## pf_other|Other|أخرى
+@ |Project|المشروع
+pf_recent|n|18|||Maximum recent projects|عدد المشاريع الأخيرة|Number of recent projects kept in the list.|عدد المشاريع المحفوظة في قائمة الأخيرة.
+pf_backup|s|10|||Auto-Backup|النسخ الاحتياطي التلقائي|How often the open project is backed up, for recovery after a crash.|كل كم يُحفظ المشروع المفتوح احتياطياً لاستعادته بعد توقف مفاجئ.
+~10|10 seconds|10 ثوانٍ||
+~30|30 seconds|30 ثانية||
+~60|1 minute|دقيقة||
+~300|5 minutes|5 دقائق||
+~600|10 minutes|10 دقائق||
+pf_nowarn|c|0|||No warnings when loading 3MF with modified G-code|عدم التحذير من G-code معدّل|Hides a safety warning. Better left off for files from strangers.|يخفي تحذيراً أمنياً. الأفضل تركه معطلاً مع ملفات من مصادر مجهولة.
+pf_nochk|c|0|||Don't check printer information when loading 3MF|عدم فحص الطابعة عند الفتح|Does not offer to convert files made for another printer.|لا يعرض تحويل الملفات المعدّة لطابعة أخرى.
+@ |Online Models|مجسمات الإنترنت
+pf_staff|c|1|||Show online staff-picked models on the home page|إظهار المجسمات المختارة|Shows recommended MakerWorld models on the Home page.|يعرض مجسمات MakerWorld المقترحة في الصفحة الرئيسية.
+pf_hist|c|1|||Show history on the home page|إظهار السجل|Shows print history on the Home page.|يعرض سجل الطباعة في الصفحة الرئيسية.
+@ |Developer Mode|وضع المطوّر
+pf_dev|c|0|||Develop mode|وضع التطوير|Reveals hidden settings for experts.|يُظهر إعدادات مخفية للخبراء.
+pf_blk|c|0|||Skip AMS blacklist check|تجاوز قائمة AMS الممنوعة|Allows filaments that may jam or damage the AMS. Leave off.|يسمح بمواد قد تعلق في AMS أو تتلفه. اتركه معطلاً.
+pf_web|c|0|||Enable DevTools For Webview|أدوات مطوّر الويب|For inspecting the built-in web pages.|لفحص صفحات الويب داخل البرنامج.
+@ |Associate Files To Bambu Studio|ربط الملفات بالبرنامج
+pf_3mf|c|1|||Associate .3mf files to Bambu Studio|ربط ملفات .3mf|Double-clicking a 3MF opens it here.|النقر المزدوج على ملف 3MF يفتحه هنا.
+pf_stl|c|1|||Associate .stl files to Bambu Studio|ربط ملفات .stl|Double-clicking an STL opens it here.|النقر المزدوج على ملف STL يفتحه هنا.
+pf_stp|c|1|||Associate .step/.stp files to Bambu Studio|ربط ملفات .step/.stp|Double-clicking a STEP file opens it here.|النقر المزدوج على ملف STEP يفتحه هنا.

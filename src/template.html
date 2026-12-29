@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" data-lang="both" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل إعدادات Bambu Studio التفاعلي</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header id="top">
+  <div class="titlebar">
+    <button data-ui="u_file" class="tb-file"><svg width="13" height="11" viewBox="0 0 13 11"><path d="M0 1h13M0 5.5h13M0 10h13" stroke="currentColor" stroke-width="1.4"/></svg> File</button>
+    <button data-ui="u_menu" aria-label="Menu arrow">⌄</button><i class="sep"></i>
+    <button data-ui="u_save" aria-label="Save"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 2h9l3 3v9H2zM5 2v4h5V2M4.500 14V9h7v5"/></svg></button>
+    <button data-ui="u_undo" aria-label="Undo"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.700"><path d="M6 1 2 5l4 4M2 5h7a5 5 0 0 1 5 5v2"/></svg></button>
+    <button data-ui="u_redo" aria-label="Redo"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.700"><path d="m10 1 4 4-4 4M14 5H7a5 5 0 0 0-5 5v2"/></svg></button>
+    <div class="tools">
+      <div class="search"><input id="q" type="search" autocomplete="off" aria-label="بحث / Search"><div id="hits" role="listbox" hidden></div></div>
+      <div class="seg" id="lang" role="group" aria-label="Language"><button data-l="both">ع + EN</button><button data-l="ar">العربية</button><button data-l="en">English</button></div>
+      <button id="prefsBtn" class="ghost"><span class="en">Preferences</span><span class="ar">التفضيلات</span></button>
+      <button id="theme" class="ghost" aria-label="الوضع الداكن / Dark mode">◐</button>
+    </div>
+  </div>
+  <nav class="tabbar" id="tabbar"></nav>
+</header>
+<main id="main">
+  <aside id="side" aria-label="Settings panel"></aside>
+  <section id="stage" aria-label="Preview">
+    <div id="toolbar"></div>
+    <canvas id="cv"></canvas>
+    <div id="plateBtns"></div>
+    <div id="viewSwitch"></div>
+    <div id="legend"></div>
+    <div id="winHost"></div>
+  </section>
+  <section id="dock" aria-label="Explanations"><div id="dockHead"></div><div id="cards"></div></section>
+</main>
+<nav id="mobileNav"><button data-m="side"></button><button data-m="stage"></button><button data-m="dock"></button></nav>
+<div id="toast" role="status" hidden></div>
+<script>/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+## pr_basic|Basic information|معلومات أساسية
+@ param_information|Printable space|مساحة الطباعة
+printable_area|t|256 x 256|mm|A L|Printable area|مساحة السطح|Shape and size of the bed. The Set button in the program opens the bed shape editor.|شكل سطح الطباعة وأبعاده. زر Set في البرنامج يفتح محرر شكل السطح.
+bed_exclude_area|t|||A|Bed exclude area|منطقة ممنوعة|Areas of the bed that cannot be printed on, written as corner points. Empty on the P2S.|مناطق لا يمكن الطباعة عليها وتُكتب كنقاط زوايا. فارغة في P2S.
+printable_height|n|256|mm|A|Printable height|ارتفاع الطباعة|Tallest print the machine allows.|أقصى ارتفاع تسمح به الطابعة.
+best_object_pos|t|0.5x0.5||A|Best object position|أفضل موضع للمجسم|Where auto-arrange starts placing objects, as a fraction of the bed. 0.5, 0.5 is the center.|المكان الذي يبدأ منه الترتيب التلقائي كنسبة من السطح. القيمة 0.5 و0.5 تعني المركز.
+@ param_advanced|Advanced|متقدم
+gcode_flavor|s|marlin||A L|G-code flavor|صيغة G-code|Command dialect understood by the printer firmware. Bambu printers use Marlin (legacy).|لهجة الأوامر التي يفهمها نظام الطابعة. طابعات بامبو تستخدم Marlin (legacy).
+~marlin|Marlin(legacy)|Marlin|Used by Bambu Lab printers.|تستخدمه طابعات بامبو.
+use_relative_e_distances|c|1||A L|Use relative E distances|مسافات E نسبية|Extruder amounts are counted from the last move, not from the start. Required for Bambu printers.|كميات البثق تُحسب من آخر حركة وليس من البداية. إلزامي لطابعات بامبو.
+use_firmware_retraction|c|0||A L|Use firmware retraction|السحب عبر نظام الطابعة|Leaves retraction to the firmware (G10/G11). Not used by Bambu printers.|يترك السحب لنظام الطابعة (G10/G11). لا تستخدمه طابعات بامبو.
+machine_load_filament_time|n|26|s|A|Filament load time|زمن تحميل الفيلامنت|Used only for the time estimate.|يُستخدم لتقدير الوقت فقط.
+machine_unload_filament_time|n|31|s|A|Filament unload time|زمن تفريغ الفيلامنت|Used only for the time estimate.|يُستخدم لتقدير الوقت فقط.
+machine_switch_extruder_time|n|0|s|A|Extruder switch time|زمن تبديل الباثق|Time to switch extruders; 0 on a single-extruder printer such as the P2S.|زمن التبديل بين الباثقات، ويساوي 0 في طابعة بباثق واحد مثل P2S.
+machine_hotend_change_time|n|0|s|A|Hotend change time|زمن تبديل الرأس|Time to swap hotends; 0 when the printer cannot.|زمن تبديل الرأس الساخن، ويساوي 0 إذا كانت الطابعة لا تدعمه.
+@ param_information|Extruder Clearance|خلوص الرأس
+extruder_clearance_max_radius|n|72|mm|A L|Max Radius|أقصى نصف قطر|Space around the nozzle that must stay free when printing object by object.|المساحة حول الفوهة التي يجب أن تبقى خالية عند الطباعة مجسماً بعد مجسم.
+extruder_clearance_dist_to_rod|n|36.5|mm|A L|Distance to rod|المسافة إلى القضيب|Horizontal distance from the nozzle to the far edge of the rod.|المسافة الأفقية من الفوهة إلى الحافة البعيدة للقضيب.
+extruder_clearance_height_to_rod|n|32.5|mm|A L|Height to rod|الارتفاع إلى القضيب|Height from the nozzle tip to the rod. Taller finished objects could be hit.|الارتفاع من رأس الفوهة إلى القضيب. المجسمات المنتهية الأعلى قد تصطدم به.
+extruder_clearance_height_to_lid|n|141.5|mm|A L|Height to lid|الارتفاع إلى الغطاء|Height from the nozzle tip to the lid.|الارتفاع من رأس الفوهة إلى الغطاء.
+@ param_information|Accessory|الملحقات
+support_air_filtration|c|0||A|Air filtration enhancement|تحسين تنقية الهواء|Turn on if the printer has the enhanced air filter.|فعّله إذا كانت الطابعة مزودة بتنقية هواء محسّنة.
+## pr_gcode|Machine gcode|أكواد الطابعة
+@ param_gcode|Machine start G-code|كود بداية الطباعة
+machine_start_gcode|g|||A|Machine start G-code|كود بداية الطباعة|Runs before every print: homing, heating, bed leveling, nozzle cleaning. Do not change it without a copy.|يُنفذ قبل كل طباعة: العودة لنقطة الصفر والتسخين وتسوية السطح وتنظيف الفوهة. لا تعدّله دون نسخة احتياطية.
+@ param_gcode|Machine end G-code|كود نهاية الطباعة
+machine_end_gcode|g|||A|Machine end G-code|كود نهاية الطباعة|Runs after the print: cuts and retracts the filament, lowers the bed, cools down.|يُنفذ بعد الطباعة: قطع الفيلامنت وسحبه وخفض السطح والتبريد.
+@ param_gcode|Before layer change G-code|كود قبل تغيير الطبقة
+before_layer_change_gcode|a|||A|Before layer change G-code|كود قبل تغيير الطبقة|Runs before the nozzle rises to a new layer.|يُنفذ قبل صعود الفوهة إلى طبقة جديدة.
+@ param_gcode|Layer change G-code|كود تغيير الطبقة
+layer_change_gcode|g|||A|Layer change G-code|كود تغيير الطبقة|Runs after the nozzle rises. It also updates the layer number on the screen.|يُنفذ بعد صعود الفوهة، ويحدّث رقم الطبقة على الشاشة أيضاً.
+@ param_gcode|Time lapse G-code|كود الفيديو المتسارع
+time_lapse_gcode|g|||A|Time lapse G-code|كود الفيديو المتسارع|Commands for taking the picture at each layer.|أوامر التقاط الصورة عند كل طبقة.
+@ param_gcode|Clumping Detection G-code|كود كشف التكتل
+wrapping_detection_gcode|a|||A|Clumping Detection G-code|كود كشف التكتل|Commands that probe for plastic clumped around the nozzle.|أوامر فحص وجود بلاستيك متكتل حول الفوهة.
+@ param_gcode|Change filament G-code|كود تبديل الفيلامنت
+change_filament_gcode|g|||A|Change filament G-code|كود تبديل الفيلامنت|Full filament change: cut, unload, load the new one, purge and wipe.|عملية التبديل كاملة: قطع وتفريغ وتحميل الجديد ثم إخراج البقايا والمسح.
+@ param_gcode|Pause G-code|كود الإيقاف المؤقت
+machine_pause_gcode|a|M400 U1||A|Pause G-code|كود الإيقاف المؤقت|Used when you insert a pause at a layer in Preview, for example to add a magnet or nut.|يُستخدم عند إضافة توقف عند طبقة معينة في Preview، مثلاً لوضع مغناطيس أو صامولة.
+@ param_gcode|Template Custom G-code|كود مخصص
+template_custom_gcode|a|||A|Template Custom G-code|كود مخصص|Your own commands that can be inserted at a chosen layer.|أوامر خاصة بك يمكن إدراجها عند طبقة تختارها.
+## pr_motion|Motion ability|قدرة الحركة
+@ param_speed|Speed limitation|حدود السرعة
+machine_max_speed_x|n|1000|mm/s|A L|Maximum speed X|أقصى سرعة X|Highest speed left and right. Used to limit moves and estimate time.|أعلى سرعة يميناً ويساراً. تُستخدم لتحديد الحركة وتقدير الوقت.
+machine_max_speed_y|n|1000|mm/s|A L|Maximum speed Y|أقصى سرعة Y|Highest speed forward and back.|أعلى سرعة أماماً وخلفاً.
+machine_max_speed_z|n|20|mm/s|A L|Maximum speed Z|أقصى سرعة Z|Highest vertical speed of the bed.|أعلى سرعة عمودية لسطح الطباعة.
+machine_max_speed_e|n|30|mm/s|A L|Maximum speed E|أقصى سرعة E|Highest speed of the filament drive.|أعلى سرعة لمحرك دفع الفيلامنت.
+@ param_acceleration|Acceleration limitation|حدود التسارع
+machine_max_acceleration_x|n|20000|mm/s²|A L|Maximum acceleration X|أقصى تسارع X|Acceleration limit on X.|حد التسارع على محور X.
+machine_max_acceleration_y|n|20000|mm/s²|A L|Maximum acceleration Y|أقصى تسارع Y|Acceleration limit on Y.|حد التسارع على محور Y.
+machine_max_acceleration_z|n|500|mm/s²|A L|Maximum acceleration Z|أقصى تسارع Z|Acceleration limit on Z.|حد التسارع على محور Z.
+machine_max_acceleration_e|n|5000|mm/s²|A L|Maximum acceleration E|أقصى تسارع E|Acceleration limit of the filament drive.|حد تسارع محرك الفيلامنت.
+machine_max_acceleration_extruding|n|20000|mm/s²|A L|Maximum acceleration for extruding|أقصى تسارع أثناء البثق|Limit while plastic is being printed.|الحد أثناء طباعة البلاستيك.
+machine_max_acceleration_retracting|n|5000|mm/s²|A L|Maximum acceleration for retracting|أقصى تسارع أثناء السحب|Limit while filament is pulled back.|الحد أثناء سحب الفيلامنت.
+@ param_acceleration|Jerk limitation|حدود التغير المفاجئ للسرعة
+machine_max_jerk_x|n|9|mm/s|A|Maximum jerk X|أقصى تغير مفاجئ X|Speed jump allowed on X without slowing at corners.|قفزة السرعة المسموحة على X دون إبطاء عند الزوايا.
+machine_max_jerk_y|n|9|mm/s|A|Maximum jerk Y|أقصى تغير مفاجئ Y|Speed jump allowed on Y.|قفزة السرعة المسموحة على Y.
+machine_max_jerk_z|n|3|mm/s|A|Maximum jerk Z|أقصى تغير مفاجئ Z|Speed jump allowed on Z.|قفزة السرعة المسموحة على Z.
+machine_max_jerk_e|n|2.5|mm/s|A|Maximum jerk E|أقصى تغير مفاجئ E|Speed jump allowed for the filament drive.|قفزة السرعة المسموحة لمحرك الفيلامنت.
+## pr_ext|Extruder|الباثق
+@ param_information|Basic information|معلومات أساسية
+extruder_type|t|Direct Drive||A L|Type|النوع|Direct Drive has the motor on the print head, which handles flexible filament well.|في Direct Drive يكون المحرك على رأس الطباعة، وهو جيد مع الخيوط المرنة.
+nozzle_diameter|n|0.4|mm|A L|Nozzle diameter|قطر الفوهة|Follows the nozzle chosen in the Printer panel. It must match the nozzle actually installed.|يتبع الفوهة المختارة في لوحة الطابعة، ويجب أن يطابق الفوهة المركبة فعلاً.
+nozzle_volume|n|110|mm³|A L|Nozzle volume|حجم الفوهة|Plastic held between the cutter and the nozzle tip. It affects how much must be purged.|كمية البلاستيك بين القاطع ورأس الفوهة، وتؤثر في كمية التفريغ.
+@ param_layer_height|Layer height limits|حدود ارتفاع الطبقة
+min_layer_height|n|0.08|mm|A|Min|الأدنى|Thinnest layer allowed, also used by variable layer height.|أرفع طبقة مسموحة، وتُستخدم أيضاً في ارتفاع الطبقة المتغير.
+max_layer_height|n|0.28|mm|A|Max|الأقصى|Thickest layer allowed.|أسمك طبقة مسموحة.
+@ param_information|Position|الموضع
+extruder_offset|t|0X0|mm|A L|Extruder offset|إزاحة الباثق|Offset between nozzles on multi-nozzle printers. 0 on the P2S.|الإزاحة بين الفوهات في الطابعات متعددة الفوهات. تساوي 0 في P2S.
+@ param_retraction|Retraction|سحب الخيط
+retraction_length|n|0.8|mm|A|Length|الطول|Filament pulled back before travel to stop oozing. 0 disables retraction.|طول الفيلامنت المسحوب للخلف قبل التنقل لمنع التسرب. القيمة 0 تلغي السحب.
++ إذا ظهرت خيوط رفيعة فجفف الفيلامنت أولاً ثم زد القيمة 0.2 مم.|If you see fine strings, dry the filament first, then add 0.2 mm.
+z_hop|n|0.4|mm|A|Z hop when retract|رفع Z عند السحب|Lifts the nozzle during travel so it does not hit the print.|يرفع الفوهة أثناء التنقل حتى لا تصطدم بالقطعة.
+retract_lift_above|n|0|mm|A|Z hop lower boundary|الحد الأدنى لرفع Z|Lifting happens only above this height.|يحدث الرفع فقط فوق هذا الارتفاع.
+retract_lift_below|n|249|mm|A|Z hop upper boundary|الحد الأعلى لرفع Z|Lifting happens only below this height.|يحدث الرفع فقط تحت هذا الارتفاع.
+z_hop_types|s|Auto Lift||A|Z Hop Type|نوع رفع Z|Shape of the lift movement.|شكل حركة الرفع.
+~Auto Lift|Auto|تلقائي|Slicer chooses.|يختار البرنامج.
+~Normal Lift|Normal|عادي|Straight up.|رفع عمودي مباشر.
+~Slope Lift|Slope|مائل|Rises along a slope.|يرتفع بشكل مائل.
+~Spiral Lift|Spiral|حلزوني|Rises in a spiral; leaves the fewest strings.|يرتفع حلزونياً ويترك أقل الخيوط.
+retraction_speed|n|30|mm/s|A|Retraction Speed|سرعة السحب|Speed of pulling the filament back.|سرعة سحب الفيلامنت للخلف.
+deretraction_speed|n|30|mm/s|A|Deretraction Speed|سرعة إعادة الدفع|Speed of pushing it back in. 0 means the same as retraction.|سرعة إعادة الدفع. القيمة 0 تعني نفس سرعة السحب.
+retraction_minimum_travel|n|1|mm|A|Travel distance threshold|حد مسافة التنقل|Shorter travel moves do not retract.|التنقلات الأقصر لا يحدث فيها سحب.
+retract_when_changing_layer|c|1||A|Retract when change layer|السحب عند تغيير الطبقة|Retracts at each layer change to avoid a blob.|يسحب عند كل تغيير طبقة لتجنب النتوء.
+wipe|c|1||A|Wipe while retracting|المسح أثناء السحب|Moves back along the last line while retracting, which cleans the nozzle.|تعود الفوهة على آخر خط أثناء السحب فتنظف نفسها.
+wipe_distance|n|2|mm|A|Wipe Distance|مسافة المسح|Length of the wipe move.|طول حركة المسح.
+retract_before_wipe|n|0%|%|A|Retract amount before wipe|نسبة السحب قبل المسح|Part of the retraction done before wiping.|الجزء من السحب الذي يتم قبل المسح.
+## pr_note|Notes|ملاحظات
+@ note|Notes|ملاحظات
+printer_notes|a|||A|Printer notes|ملاحظات الطابعة|Your own notes, such as maintenance dates.|ملاحظاتك الخاصة، مثل مواعيد الصيانة.

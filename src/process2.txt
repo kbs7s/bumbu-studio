@@ -1,0 +1,195 @@
+## speed|Speed|السرعة
+@ param_speed_first|Initial layer speed|سرعة الطبقة الأولى
+initial_layer_speed|n|50|mm/s|A|Initial layer|الطبقة الأولى|Speed of first layer walls and lines. A slow first layer sticks better.|سرعة جدران وخطوط الطبقة الأولى. الطبقة الأولى البطيئة تلتصق أفضل.
++ إذا انفصلت القطعة عن السطح فاخفضها إلى 20 أو 30.|If parts come loose, lower it to 20 or 30.
+initial_layer_infill_speed|n|105|mm/s|A|Initial layer infill|حشو الطبقة الأولى|Speed of the solid fill in the first layer.|سرعة التعبئة المصمتة في الطبقة الأولى.
+@ param_speed|Other layers speed|سرعة بقية الطبقات
+outer_wall_speed|n|200|mm/s|A|Outer wall|الجدار الخارجي|Speed of the visible outside wall. It has the greatest effect on surface quality.|سرعة الجدار الخارجي المرئي، وهي الأكثر تأثيراً في جودة السطح.
++ اخفضها إلى 60 أو 100 لسطح أنظف، ومع خيوط Silk خاصة.|Lower it to 60 or 100 for a cleaner surface, especially with silk filaments.
+inner_wall_speed|n|300|mm/s|A|Inner wall|الجدار الداخلي|Speed of hidden walls. It can be higher than the outer wall speed.|سرعة الجدران المخفية، ويمكن أن تكون أعلى من سرعة الجدار الخارجي.
+small_perimeter_speed|t|50%|mm/s or %|A|Small perimeters|المحيطات الصغيرة|Speed of tiny loops such as holes. A percentage is taken from the outer wall speed. 0 means automatic.|سرعة الحلقات الصغيرة كالثقوب. النسبة تُحسب من سرعة الجدار الخارجي، والقيمة 0 تعني تلقائي.
+small_perimeter_threshold|n|0|mm|A|Small perimeter threshold|حد المحيط الصغير|Loops with a radius up to this value count as small. 0 means no loop does.|الحلقات التي نصف قطرها ضمن هذه القيمة تُعد صغيرة. القيمة 0 تعني عدم اعتبار أي حلقة صغيرة.
+sparse_infill_speed|n|270|mm/s|A|Sparse infill|الحشو الداخلي|Speed of internal infill. The filament's max volumetric speed may limit it.|سرعة الحشو الداخلي. قد يحدّها أقصى تدفق حجمي للفيلامنت.
+internal_solid_infill_speed|n|250|mm/s|A|Internal solid infill|الحشو المصمت الداخلي|Speed of hidden solid layers.|سرعة الطبقات المصمتة المخفية.
+vertical_shell_speed|t|80%|mm/s or %|A|Vertical shell speed|سرعة القشرة العمودية|Speed for vertical shells with overhanging regions. A percentage is taken from the internal solid infill speed.|سرعة القشرة العمودية ذات المناطق البارزة. النسبة تُحسب من سرعة الحشو المصمت الداخلي.
+top_surface_speed|n|200|mm/s|A|Top surface|السطح العلوي|Speed of the visible top. Slower tops look more even.|سرعة السطح العلوي المرئي. الأبطأ يعطي مظهراً أكثر تجانساً.
+enable_overhang_speed|c|1||A|Slow down for overhangs|الإبطاء عند البروزات|Slows walls that hang over air so the plastic has time to cool and hold its shape.|يبطئ الجدران المعلّقة فوق الفراغ ليبرد البلاستيك ويحافظ على شكله.
+overhang_1_4_speed|n|0|mm/s|A row:Overhang_speed;سرعة_البروز if:v.enable_overhang_speed=='1'|10%|10%|Speed when about 10% of the line width hangs over air. 0 means no slowdown.|السرعة عندما يكون نحو 10% من عرض الخط معلقاً في الهواء. القيمة 0 تعني عدم الإبطاء.
+overhang_2_4_speed|n|50|mm/s|A row:Overhang_speed;سرعة_البروز if:v.enable_overhang_speed=='1'|25%|25%|Speed when about 25% of the line width hangs over air.|السرعة عندما يكون نحو 25% من عرض الخط معلقاً.
+overhang_3_4_speed|n|30|mm/s|A row:Overhang_speed;سرعة_البروز if:v.enable_overhang_speed=='1'|50%|50%|Speed when about 50% of the line width hangs over air.|السرعة عندما يكون نحو 50% من عرض الخط معلقاً.
+overhang_4_4_speed|n|10|mm/s|A row:Overhang_speed;سرعة_البروز if:v.enable_overhang_speed=='1'|75%|75%|Speed when about 75% of the line width hangs over air. This is the hardest range before a full bridge.|السرعة عندما يكون نحو 75% من عرض الخط معلقاً، وهو أصعب نطاق قبل الجسر الكامل.
+overhang_totally_speed|n|10|mm/s|A row:Overhang_speed;سرعة_البروز if:v.enable_overhang_speed=='1'|100%|100%|Speed of walls with no overlap at all with the layer below.|سرعة الجدران التي لا تتراكب إطلاقاً مع الطبقة التي تحتها.
+enable_height_slowdown|c|0||A|Slow down by height|الإبطاء حسب الارتفاع|Gradually reduces speed as the print gets taller, which keeps tall thin models from shaking.|يخفض السرعة تدريجياً كلما ارتفعت الطباعة، فلا تهتز المجسمات الطويلة الرفيعة.
+slowdown_start_height|n|0|mm|A if:v.enable_height_slowdown=='1'|Starting height|ارتفاع البداية|Height at which slowing begins.|الارتفاع الذي يبدأ عنده الإبطاء.
+slowdown_start_speed|n|1000|mm/s|A if:v.enable_height_slowdown=='1'|Speed at starting height|السرعة عند البداية|Speed limit at the starting height.|حد السرعة عند ارتفاع البداية.
+slowdown_start_acc|n|100000|mm/s²|A if:v.enable_height_slowdown=='1'|Acceleration at starting height|التسارع عند البداية|Acceleration limit at the starting height.|حد التسارع عند ارتفاع البداية.
+slowdown_end_height|n|400|mm|A if:v.enable_height_slowdown=='1'|Ending height|ارتفاع النهاية|Height at which slowing is complete. Must be above the starting height.|الارتفاع الذي يكتمل عنده الإبطاء. يجب أن يكون أعلى من ارتفاع البداية.
+slowdown_end_speed|n|1000|mm/s|A if:v.enable_height_slowdown=='1'|Speed at ending height|السرعة عند النهاية|Speed limit from the ending height upward.|حد السرعة ابتداءً من ارتفاع النهاية.
+slowdown_end_acc|n|100000|mm/s²|A if:v.enable_height_slowdown=='1'|Acceleration at ending height|التسارع عند النهاية|Acceleration limit from the ending height upward.|حد التسارع ابتداءً من ارتفاع النهاية.
+bridge_speed|n|50|mm/s|A|Bridge|الجسور|Speed of bridges and fully overhanging walls.|سرعة الجسور والجدران المعلقة بالكامل.
+gap_infill_speed|n|250|mm/s|A|Gap infill|حشو الفراغات|Speed when filling thin gaps between walls. Their width varies, so slower is cleaner.|سرعة ملء الفراغات الضيقة بين الجدران. عرضها متغير لذلك الأبطأ أنظف.
+support_speed|n|150|mm/s|A|Support|الدعامات|Speed of support bodies.|سرعة طباعة جسم الدعامات.
+support_interface_speed|n|80|mm/s|A|Support interface|واجهة الدعامات|Speed of the dense layers that touch the model. Slower gives a cleaner underside.|سرعة الطبقات الكثيفة التي تلامس المجسم. الأبطأ يعطي سطحاً سفلياً أنظف.
+@ param_travel_speed|Travel speed|سرعة التنقل
+travel_speed|n|1000|mm/s|A|Travel|التنقل|Speed of moves without printing. Fast travel leaves less time for oozing.|سرعة الحركة بدون طباعة. التنقل السريع يقلل وقت تسرب البلاستيك.
+@ param_acceleration|Acceleration|التسارع
+default_acceleration|n|10000|mm/s²|A|Normal printing|الطباعة العادية|How quickly the head reaches its speed. High values save time but can cause ringing, faint echoes near corners.|سرعة وصول الرأس إلى سرعته المطلوبة. القيم العالية توفر الوقت لكنها قد تسبب تموجات خفيفة قرب الزوايا.
+travel_acceleration|n|10000|mm/s²|A|Travel|التنقل|Acceleration of moves without printing.|تسارع الحركة بدون طباعة.
+initial_layer_travel_acceleration|n|6000|mm/s²|A|Initial layer travel|التنقل في الطبقة الأولى|Lower value so the nozzle does not knock small first-layer pieces loose.|قيمة أقل حتى لا تقتلع الفوهة القطع الصغيرة في الطبقة الأولى.
+initial_layer_acceleration|n|500|mm/s²|A|Initial layer|الطبقة الأولى|Low acceleration improves first layer adhesion.|التسارع المنخفض يحسّن التصاق الطبقة الأولى.
+outer_wall_acceleration|n|6000|mm/s²|A|Outer wall|الجدار الخارجي|Lower values reduce ringing on visible walls.|القيم الأقل تقلل التموجات على الجدران المرئية.
+inner_wall_acceleration|n|0|mm/s²|A|Inner wall|الجدار الداخلي|0 means use the normal printing acceleration.|القيمة 0 تعني استخدام تسارع الطباعة العادية.
+top_surface_acceleration|n|2000|mm/s²|A|Top surface|السطح العلوي|Lower values give a more uniform top.|القيم الأقل تعطي سطحاً علوياً أكثر تجانساً.
+sparse_infill_acceleration|t|100%|mm/s² or %|A|Sparse infill|الحشو الداخلي|Acceleration of infill. A percentage is taken from the normal printing value.|تسارع الحشو. النسبة تُحسب من تسارع الطباعة العادية.
+## support|Support|الدعامات
+@ param_support|Support|الدعامات
+enable_support|c|0|||Enable support|تفعيل الدعامات|Builds removable structures under parts that would otherwise be printed in the air.|يبني هياكل قابلة للإزالة تحت الأجزاء التي ستُطبع في الهواء لولاها.
++ جرّب تدوير المجسم أولاً: كثير من القطع لا تحتاج دعامات في الوضع الصحيح.|Try turning the model first. Many parts need no supports in the right orientation.
+support_type|s|tree(auto)||en:v.enable_support=='1'|Type|النوع|Shape of the supports and who decides where they go. Manual types only build where you paint enforcers.|شكل الدعامات ومن يقرر مكانها. الأنواع اليدوية تُبنى فقط حيث ترسم مناطق الدعم.
+~normal(auto)|normal(auto)|عادية (تلقائي)|Straight columns; good under large flat areas.|أعمدة مستقيمة، مناسبة تحت المساحات المستوية الكبيرة.
+~tree(auto)|tree(auto)|شجرية (تلقائي)|Branches; less filament and easier to remove, good for figures.|أغصان: فيلامنت أقل وإزالة أسهل، مناسبة للمجسمات.
+~normal(manual)|normal(manual)|عادية (يدوي)|Normal supports only where painted.|دعامات عادية حيث ترسم فقط.
+~tree(manual)|tree(manual)|شجرية (يدوي)|Tree supports only where painted.|دعامات شجرية حيث ترسم فقط.
+support_style|s|default||A en:v.enable_support=='1'|Style|النمط|Variation of the chosen type. Grid and Snug belong to normal supports, the rest to tree supports.|شكل فرعي من النوع المختار. Grid وSnug للدعامات العادية والبقية للشجرية.
+~default|Default|افتراضي|Slicer picks a style.|يختار البرنامج النمط المناسب.
+~grid|Grid|شبكي|Regular grid; stable.|شبكة منتظمة وثابتة.
+~snug|Snug|محكم|Follows the overhang closely; saves filament.|يلاصق البروز بدقة ويوفر الفيلامنت.
+~tree_slim|Tree Slim|شجري نحيف|Merges branches; least filament.|يدمج الأغصان: أقل استهلاك.
+~tree_strong|Tree Strong|شجري قوي|Thicker, sturdier branches.|أغصان أسمك وأقوى.
+~tree_hybrid|Tree Hybrid|شجري هجين|Trees plus normal supports under large flat overhangs.|أغصان مع دعامات عادية تحت البروزات المستوية الكبيرة.
+~tree_organic|Tree Organic|شجري عضوي|Smooth round branches; leaves few marks.|أغصان دائرية ناعمة تترك آثاراً قليلة.
+support_threshold_angle|i|30|°|en:v.enable_support=='1'|Threshold angle|زاوية الحد|Surfaces with a slope below this angle, measured from the horizontal, get supports. Raising it creates more supports.|الأسطح التي ميلها عن الأفق أقل من هذه الزاوية تحصل على دعامات. رفع القيمة يزيد الدعامات.
++ 30 مناسبة لمعظم الحالات. ارفعها إلى 40 إذا تدلت البروزات.|30 suits most cases. Raise to 40 if overhangs droop.
+support_on_build_plate_only|c|0||en:v.enable_support=='1'|On build plate only|من سطح الطباعة فقط|Supports start only from the plate, never from the model itself, so the model stays free of marks.|تبدأ الدعامات من سطح الطباعة فقط ولا تستند على المجسم، فيبقى خالياً من الآثار.
+support_critical_regions_only|c|0||A if:v.enable_support=='1'|Support critical regions only|دعم المناطق الحرجة فقط|Supports only sharp tails, cantilevers and similar risky spots.|يدعم النهايات الحادة والأجزاء المعلقة من طرف واحد والمناطق الخطرة فقط.
+support_remove_small_overhang|c|1||A en:v.enable_support=='1'|Remove small overhangs|تجاهل البروزات الصغيرة|Skips tiny overhangs that will probably print well without help.|يتجاهل البروزات الصغيرة التي ستُطبع جيداً بدون دعم على الأرجح.
+@ param_raft|Raft|المنصة السفلية
+raft_layers|i|0|layers|A|Raft layers|طبقات المنصة|Raises the object on this many support layers. Helps with warping materials such as ABS.|يرفع المجسم على هذا العدد من طبقات الدعم. يفيد مع المواد التي تتقوس مثل ABS.
+raft_contact_distance|n|0.1|mm|A if:+v.raft_layers>0|Raft contact Z distance|مسافة التلامس مع المنصة|Vertical gap between raft and object. Larger is easier to separate.|الفجوة العمودية بين المنصة والمجسم. الأكبر أسهل في الفصل.
+raft_first_layer_expansion_x|n|1.5|mm|A if:+v.raft_layers>0|Raft expansion|توسيع المنصة|Extends every raft layer beyond the object outline.|يوسّع طبقات المنصة خارج حدود المجسم.
+@ param_support_filament|Filament for Supports|فيلامنت الدعامات
+support_filament|f|0||en:v.enable_support=='1'\|\|+v.raft_layers>0|Support/raft base|جسم الدعامة أو المنصة|Filament for the body of supports and raft. Default uses whichever filament is already loaded, so nothing is wasted.|فيلامنت جسم الدعامات والمنصة. Default يستخدم الفيلامنت الموجود في الفوهة فلا يحدث هدر.
+support_interface_filament|f|0||en:v.enable_support=='1'\|\|+v.raft_layers>0|Support/raft interface|واجهة الدعامة أو المنصة|Filament for the layers touching the model. A special support material here gives a very clean underside.|فيلامنت الطبقات الملامسة للمجسم. استخدام مادة دعم خاصة هنا يعطي سطحاً سفلياً نظيفاً جداً.
++ لقطع PLA يمكن استخدام PETG للواجهة أو العكس لأنهما لا يلتصقان جيداً، مع ضبط Top Z distance على 0.|For PLA parts PETG can serve as interface, and the other way round, because they bond poorly. Set Top Z distance to 0.
+support_interface_not_for_body|c|1||A if:+v.support_interface_filament>0|Avoid interface filament for base|عدم استخدام فيلامنت الواجهة للجسم|Keeps the special interface filament for the interface only.|يخصص فيلامنت الواجهة للواجهة فقط ولا يستخدمه لجسم الدعامة.
+@ param_advanced|Advanced|متقدم
+raft_first_layer_density|n|90%|%|A|Initial layer density|كثافة الطبقة الأولى|Density of the first support or raft layer.|كثافة أول طبقة من الدعامة أو المنصة.
+raft_first_layer_expansion|n|-1|mm|A|Initial layer expansion|توسيع الطبقة الأولى|Widens the first support layer for adhesion. -1 means automatic.|يوسّع أول طبقة من الدعامات لتلتصق أفضل. القيمة ‎-1 تعني تلقائي.
+tree_support_wall_count|i|-1||A|Support wall loops|جدران الدعامة|Number of walls around supports, from -1 to 2. -1 is automatic, 0 allows infill only.|عدد الجدران حول الدعامة من ‎-1 إلى 2. القيمة ‎-1 تلقائي و0 تسمح بالحشو فقط.
+support_top_z_distance|n|0.2|mm|A en:v.enable_support=='1'|Top Z distance|المسافة العلوية Z|Gap between the top of the support and the model. Larger is easier to remove but the surface gets rougher.|الفجوة بين أعلى الدعامة والمجسم. الأكبر أسهل في الإزالة لكن السطح يصبح أخشن.
++ ابدأ بقيمة تساوي ارتفاع الطبقة، و0 مع مادة دعم خاصة.|Start with one layer height; use 0 with a dedicated support material.
+support_bottom_z_distance|n|0.2|mm|A en:v.enable_support=='1'|Bottom Z distance|المسافة السفلية Z|Gap between the bottom of a support and the part of the model it stands on.|الفجوة بين أسفل الدعامة والجزء الذي تستند إليه من المجسم.
+support_base_pattern|p|default||A en:v.enable_support=='1'|Base pattern|نمط جسم الدعامة|Line pattern of the support body.|نمط خطوط جسم الدعامة.
+=supbase
+support_base_pattern_spacing|n|2.5|mm|A en:v.enable_support=='1'|Base pattern spacing|تباعد خطوط الدعامة|Distance between support lines. Larger saves filament but supports less.|المسافة بين خطوط الدعامة. الأكبر يوفر الفيلامنت لكنه يدعم أقل.
+support_angle|n|0|°|A en:v.enable_support=='1'|Pattern angle|زاوية النمط|Rotates the support pattern on the plate.|يدير نمط الدعامة على المستوى الأفقي.
+support_interface_top_layers|i|2|layers|A en:v.enable_support=='1'|Top interface layers|طبقات الواجهة العلوية|Dense layers on top of the support that carry the model. More layers give a smoother underside.|طبقات كثيفة أعلى الدعامة تحمل المجسم. زيادتها تعطي سطحاً سفلياً أنعم.
+support_interface_bottom_layers|i|2|layers|A|Bottom interface layers|طبقات الواجهة السفلية|Dense layers where a support stands on the model.|طبقات كثيفة في المكان الذي تستند فيه الدعامة على المجسم.
+support_interface_pattern|p|auto||A en:v.enable_support=='1'|Interface pattern|نمط الواجهة|Line pattern of the interface layers.|نمط خطوط طبقات الواجهة.
+=supif
+support_interface_spacing|n|0.5|mm|A en:v.enable_support=='1'|Top interface spacing|تباعد الواجهة العلوية|Gap between interface lines. 0 is fully solid, best with a special support material.|المسافة بين خطوط الواجهة. القيمة 0 تعني مصمتة تماماً، وهي الأفضل مع مادة دعم خاصة.
+enable_support_ironing|c|0||A if:v.enable_support=='1'&&+v.support_interface_spacing==0|Enable ironing support interface|كيّ واجهة الدعامة|Irons the interface so the model rests on a flat surface. Needs a solid interface (spacing 0).|يكوي الواجهة ليستند المجسم على سطح أملس. يتطلب واجهة مصمتة بتباعد 0.
+support_expansion|n|0|mm|A en:v.enable_support=='1'|Normal Support expansion|توسيع الدعامة العادية|Makes normal supports wider (+) or narrower (-).|يوسّع الدعامات العادية (+) أو يضيّقها (-).
+support_object_xy_distance|n|0.35|mm|A en:v.enable_support=='1'|Support/object xy distance|المسافة الأفقية عن المجسم|Sideways gap between supports and model walls. Raise it if supports fuse to walls.|الفجوة الجانبية بين الدعامة وجدران المجسم. زدها إذا التصقت الدعامة بالجدار.
+top_z_overrides_xy_distance|c|0||A|Z overrides X/Y|أولوية Z على X/Y|Where the two distances conflict, keeps support under the overhang using the Z gap instead of the X/Y gap.|عند تعارض المسافتين يُبقي الدعامة تحت البروز معتمداً فجوة Z بدلاً من X/Y.
+support_object_first_layer_gap|n|0.2|mm|A en:v.enable_support=='1'|Support/object first layer gap|الفجوة في الطبقة الأولى|Sideways gap between support and model on the first layer.|الفجوة الجانبية بين الدعامة والمجسم في الطبقة الأولى.
+bridge_no_support|c|0||A en:v.enable_support=='1'|Don't support bridges|عدم دعم الجسور|Leaves bridges unsupported, since short ones print well on their own.|يترك الجسور بدون دعم، لأن القصيرة منها تُطبع جيداً وحدها.
+tree_support_branch_distance|n|5|mm|A if:v.enable_support=='1'&&v.support_type.startsWith('tree')|Branch distance|تباعد الأغصان|Distance between neighboring branches. Smaller supports better but uses more filament.|المسافة بين الأغصان المتجاورة. الأصغر يدعم أفضل ويستهلك أكثر.
+tree_support_branch_diameter|n|2|mm|A if:v.enable_support=='1'&&v.support_type.startsWith('tree')|Branch diameter|قطر الغصن|Starting diameter of the branches.|القطر الابتدائي للأغصان.
+tree_support_branch_angle|n|45|°|A if:v.enable_support=='1'&&v.support_type.startsWith('tree')|Branch angle|زاوية الغصن|Largest lean allowed. Higher reaches farther but is weaker.|أقصى ميل مسموح. الأعلى يصل أبعد لكنه أضعف.
+tree_support_branch_diameter_angle|n|5|°|A if:v.enable_support=='1'&&v.support_type.startsWith('tree')|Branch diameter angle|زاوية ازدياد القطر|How quickly branches get thicker toward the bottom. 0 keeps them even.|سرعة ازدياد سُمك الغصن نحو الأسفل. القيمة 0 تُبقيه متساوياً.
+independent_support_layer_height|c|1||A|Independent support layer height|ارتفاع طبقة مستقل للدعامات|Supports may use their own layer height, saving time and giving an exact Z gap. Not available with the prime tower.|تستخدم الدعامات ارتفاع طبقة خاصاً بها، فيقل الوقت وتصبح فجوة Z دقيقة. لا يعمل مع برج التهيئة.
+## others|Others|أخرى
+@ param_adhension|Bed adhesion|الالتصاق بالسطح
+skirt_loops|i|0|||Skirt loops|حلقات التنورة|Number of lines drawn around the object without touching it. They get the plastic flowing before the model starts. 0 disables it.|عدد الخطوط المرسومة حول المجسم دون ملامسته. تجهّز تدفق البلاستيك قبل بدء المجسم. القيمة 0 تلغيها.
+skirt_height|i|1|layers|en:+v.skirt_loops>0|Skirt height|ارتفاع التنورة|How many layers tall the skirt is. One is normally enough.|عدد طبقات التنورة. واحدة تكفي عادة.
+brim_type|s|auto_brim|||Brim type|نوع حافة التثبيت|A brim is a flat ring attached to the first layer that keeps corners from lifting.|حافة التثبيت حلقة مسطحة متصلة بالطبقة الأولى تمنع ارتفاع الزوايا.
+~auto_brim|Auto|تلقائي|Width calculated from the shape and material.|يُحسب العرض من الشكل والمادة.
+~brim_ears|Painted|مرسومة|Only where you placed ears with the Brim Ears tool.|فقط حيث وضعت النقاط بأداة Brim Ears.
+~outer_only|Outer brim only|خارجية فقط|Around the outside.|حول المحيط الخارجي.
+~inner_only|Inner brim only|داخلية فقط|Inside holes.|داخل الثقوب.
+~outer_and_inner|Outer and inner brim|خارجية وداخلية|Both.|الاثنتان معاً.
+~no_brim|No-brim|بدون|No brim.|لا توجد حافة.
++ استخدم Outer brim للقطع الطويلة الرفيعة وللمواد التي تتقوس.|Use an outer brim for tall thin parts and for materials that warp.
+brim_width|n|5|mm|en:!['auto_brim','no_brim'].includes(v.brim_type)|Brim width|عرض حافة التثبيت|Distance from the model to the outermost brim line. Wider holds better but takes more cleaning.|المسافة من المجسم إلى آخر خط في الحافة. الأعرض أثبت لكنه يحتاج تنظيفاً أكثر.
+brim_object_gap|n|0.1|mm|A en:v.brim_type!='no_brim'|Brim-object gap|الفجوة بين الحافة والمجسم|Small gap that makes the brim easier to peel off.|فجوة صغيرة تسهّل نزع الحافة.
+@ param_tower|Prime tower|برج التهيئة
+enable_prime_tower|c|1|||Enable|تفعيل|Prints a small tower beside the model. After each filament change the nozzle steadies its flow there before returning to the model.|يطبع برجاً صغيراً بجانب المجسم. بعد كل تبديل فيلامنت تستقر الفوهة هناك قبل العودة للمجسم.
++ للطباعة بلون واحد لا حاجة له. للألوان المتعددة أبقِه مفعّلاً.|Not needed for one color. Keep it on for multi-color prints.
+prime_tower_skip_points|c|1||A en:v.enable_prime_tower=='1'|Skip points|تجاوز نقاط البداية|The tower wall leaves gaps at the points where wiping starts, so blobs do not pile up.|يترك جدار البرج فراغاً عند نقاط بدء المسح حتى لا تتراكم النتوءات.
+prime_tower_enable_framework|c|0||A en:v.enable_prime_tower=='1'|Internal ribs|أضلاع داخلية|Adds ribs inside the tower to make it more stable.|يضيف أضلاعاً داخل البرج لزيادة ثباته.
+prime_tower_width|n|35|mm|en:v.enable_prime_tower=='1'&&v.prime_tower_rib_wall!='1'|Width|العرض|Width of the tower. When Rib wall is on, the slicer sets it.|عرض البرج. عند تفعيل Rib wall يحدده البرنامج.
+prime_tower_max_speed|n|90|mm/s|A en:v.enable_prime_tower=='1'|Max speed|السرعة القصوى|Highest printing speed on the tower.|أعلى سرعة طباعة على البرج.
+prime_tower_brim_width|n|3|mm|A en:v.enable_prime_tower=='1'|Brim width|عرض حافة البرج|Brim around the tower. A negative value lets the slicer choose from the tower height.|حافة التثبيت حول البرج. القيمة السالبة تترك الحساب للبرنامج حسب ارتفاع البرج.
+prime_tower_infill_gap|n|150%|%|A en:v.enable_prime_tower=='1'|Infill gap|تباعد حشو البرج|Spacing between lines in the tower. A larger gap uses less filament.|المسافة بين خطوط البرج. التباعد الأكبر يستهلك فيلامنتاً أقل.
+prime_tower_rib_wall|c|1||A en:v.enable_prime_tower=='1'|Rib wall|جدار بأضلاع|Adds four corner ribs and makes the tower nearly square, so it stands firmly.|يضيف أربعة أضلاع في الزوايا ويجعل البرج شبه مربع فيقف بثبات.
+prime_tower_extra_rib_length|n|0|mm|A en:v.enable_prime_tower=='1'&&v.prime_tower_rib_wall=='1'|Extra rib length|طول إضافي للأضلاع|Positive makes the ribs longer, negative shorter.|القيمة الموجبة تطيل الأضلاع والسالبة تقصّرها.
+prime_tower_rib_width|n|8|mm|A en:v.enable_prime_tower=='1'&&v.prime_tower_rib_wall=='1'|Rib width|عرض الضلع|Thickness of each rib, always less than half the tower side.|سُمك كل ضلع، ويكون دائماً أقل من نصف ضلع البرج.
+prime_tower_fillet_wall|c|1||A en:v.enable_prime_tower=='1'&&v.prime_tower_rib_wall=='1'|Fillet wall|جدار بزوايا مستديرة|Rounds the corners of the tower wall.|يدوّر زوايا جدار البرج.
+prime_tower_flat_ironing|c|1||A en:v.enable_prime_tower=='1'|Flat ironing|كيّ مسطح|Smooths the tower top after wiping.|ينعّم سطح البرج بعد المسح.
+prime_tower_line_ironing|c|1||A en:v.enable_prime_tower=='1'|Line ironing|كيّ الخطوط|Irons the wipe lines on the tower.|يكوي خطوط المسح على البرج.
+prime_tower_ironing_speed|n|10|mm/s|A en:v.enable_prime_tower=='1'|Ironing speed|سرعة الكيّ|Speed of ironing moves on the tower.|سرعة حركات الكيّ على البرج.
+prime_tower_side_scrape|c|0||A en:v.enable_prime_tower=='1'|Side scrape after tool change|كشط جانبي بعد التبديل|After a change, wipes the drip hanging from the nozzle onto the tower side, not its top.|بعد التبديل يمسح البلاستيك المتدلي من الفوهة على جانب البرج بدلاً من سطحه.
+prime_tower_side_scrape_face|s|front_back||A if:v.prime_tower_side_scrape=='1'|Side scrape walls|جدران الكشط|Which opposite walls are used for scraping.|الجداران المتقابلان المستخدمان للكشط.
+~left_right|Left and right|يمين ويسار|Side walls.|الجداران الجانبيان.
+~front_back|Front and back|أمام وخلف|Front and rear walls.|الجداران الأمامي والخلفي.
+prime_tower_side_scrape_length|n|2|mm|A if:v.prime_tower_side_scrape=='1'|Side scrape length|طول الكشط|Horizontal distance moved inward while scraping.|المسافة الأفقية نحو الداخل أثناء الكشط.
+prime_tower_side_scrape_height|n|1.5|mm|A if:v.prime_tower_side_scrape=='1'|Side scrape lift height|ارتفاع الكشط|How far below the tower top the scrape starts.|مقدار النزول تحت سطح البرج قبل بدء الكشط.
+prime_tower_side_scrape_speed|n|1400|mm/s|A if:v.prime_tower_side_scrape=='1'|Side scrape speed|سرعة الكشط|Speed of the scraping move.|سرعة حركة الكشط.
+@ param_flush|Purge options|خيارات التفريغ
+flush_into_infill|c|0|||Purge into objects' infill|التفريغ داخل حشو المجسم|Uses the mixed-color plastic after a change as infill instead of throwing it away. Light-colored walls may show it.|يستخدم البلاستيك مختلط اللون بعد التبديل كحشو بدلاً من رميه. قد يظهر خلف الجدران الفاتحة.
+flush_into_support|c|1|||Purge into objects' support|التفريغ داخل الدعامات|Uses the mixed plastic for supports. Costs nothing in quality.|يستخدم البلاستيك المختلط لطباعة الدعامات دون أي ضرر على الجودة.
++ الخياران يعملان فقط عند تفعيل برج التهيئة.|Both options work only when the prime tower is enabled.
+@ param_special|Special mode|أوضاع خاصة
+slicing_mode|s|regular||A|Slicing Mode|وضع التقطيع|How overlapping or open surfaces are read.|طريقة قراءة الأسطح المتداخلة أو المفتوحة.
+~regular|Regular|عادي|For almost all models.|لمعظم المجسمات.
+~even_odd|Even-odd|زوجي وفردي|For 3DLabPrint airplane models.|لمجسمات طائرات 3DLabPrint.
+~close_holes|Close holes|إغلاق الثقوب|Closes every hole in the model.|يغلق كل الثقوب في المجسم.
+print_sequence|s|by layer|||Print sequence|تسلسل الطباعة|Order in which several objects are printed.|ترتيب طباعة عدة مجسمات.
+~by layer|By layer|طبقة بطبقة|All objects grow together.|ترتفع كل المجسمات معاً.
+~by object|By object|مجسم بعد مجسم|Finishes one object before the next; needs space between them for the print head.|ينهي مجسماً قبل بدء التالي، ويحتاج مسافة بينها لمرور الرأس.
+spiral_mode|c|0|||Spiral vase|وضع المزهرية|Prints one continuous rising wall with a solid bottom, no top and no seam. For vases and shades.|يطبع جداراً واحداً متصلاً يصعد حلزونياً مع قاع مصمت وبدون سقف أو درزة. للمزهريات وأغطية المصابيح.
+spiral_mode_smooth|c|0||A if:v.spiral_mode=='1'|Smooth Spiral|حلزون ناعم|Also blends X and Y moves, removing the seam on slanted walls.|يدمج حركتي X وY أيضاً، فتختفي الدرزة حتى على الجدران المائلة.
+spiral_mode_max_xy_smoothing|t|200%|mm or %|A if:v.spiral_mode=='1'&&v.spiral_mode_smooth=='1'|Max XY Smoothing|أقصى تنعيم XY|Farthest a point may be moved for a smooth spiral. A percentage is taken from the nozzle diameter.|أقصى إزاحة لنقطة من أجل حلزون ناعم. النسبة تُحسب من قطر الفوهة.
+timelapse_type|s|0|||Timelapse|الفيديو المتسارع|The chamber camera takes one picture per layer and joins them into a video.|تلتقط الكاميرا صورة لكل طبقة ثم تجمعها في فيديو.
+~0|Instant|فوري|Photo taken without a special move; no extra time.|تُلتقط الصورة دون حركة خاصة ولا وقت إضافي.
+~1|Smooth|ناعم|Head parks away on each layer for a steady video; needs a prime tower and more time.|يبتعد الرأس عند كل طبقة لفيديو ثابت، ويحتاج برج تهيئة ووقتاً أطول.
+fuzzy_skin|s|none|||Fuzzy Skin|السطح المحبب|Shakes the nozzle while printing walls for a rough, grippy texture that also hides layer lines.|يهز الفوهة أثناء طباعة الجدران للحصول على ملمس خشن يمنع الانزلاق ويخفي خطوط الطبقات.
+~none|None(allow paint)|بدون (يسمح بالرسم)|Only where painted with the Fuzzy skin tool.|فقط حيث ترسم بأداة Fuzzy skin.
+~external|Contour|المحيط الخارجي|Outside contours.|المحيط الخارجي.
+~all|Contour and hole|المحيط والثقوب|Outside contours and holes.|المحيط الخارجي والثقوب.
+~allwalls|All walls|كل الجدران|Inner walls too.|الجدران الداخلية أيضاً.
+fuzzy_skin_mode|s|displacement|||Fuzzy skin generator mode|طريقة توليد الملمس|How the rough texture is made. Extrusion and Combined need the Arachne wall generator.|كيفية صنع الملمس الخشن. الوضعان Extrusion وCombined يحتاجان مولّد الجدران Arachne.
+~displacement|Displacement|إزاحة|Moves the nozzle sideways.|تتحرك الفوهة جانبياً.
+~extrusion|Extrusion|تدفق|Varies the amount of plastic.|تتغير كمية البلاستيك.
+~combined|Combined|مدمج|Both together; fills gaps between walls.|الاثنان معاً، ويملأ الفراغات بين الجدران.
+fuzzy_skin_noise_type|s|classic|||Fuzzy skin noise type|نوع التشويش|Random pattern used for the texture.|النمط العشوائي المستخدم للملمس.
+~classic|Classic|كلاسيكي|Even random noise.|تشويش عشوائي منتظم.
+~perlin|Perlin|بيرلن|Softer, more consistent texture.|ملمس أنعم وأكثر تجانساً.
+~billow|Billow|متكتل|Like Perlin but clumpier.|يشبه بيرلن لكنه متكتل.
+~ridgedmulti|Ridged Multifractal|متعرج حاد|Sharp ridges, marble-like.|حواف حادة تشبه الرخام.
+~voronoi|Voronoi|خلايا فورونوي|Divides the surface into cells.|يقسم السطح إلى خلايا.
+fuzzy_skin_point_distance|n|0.8|mm||Fuzzy skin point distance|المسافة بين النقاط|Average distance between random points. Smaller gives a finer grain.|متوسط المسافة بين النقاط العشوائية. الأصغر يعطي حبيبات أدق.
+fuzzy_skin_thickness|n|0.3|mm||Fuzzy skin thickness|سُمك الملمس|How far the wall moves. Keep it below the outer wall line width.|مقدار اهتزاز الجدار. أبقه أقل من عرض خط الجدار الخارجي.
+fuzzy_skin_scale|n|1|mm|if:v.fuzzy_skin_noise_type!='classic'|Fuzzy skin feature size|حجم التفاصيل|Size of the noise features. Larger numbers give larger bumps.|حجم عناصر التشويش. الأرقام الأكبر تعطي نتوءات أكبر.
+fuzzy_skin_octaves|i|4||if:!['classic','voronoi'].includes(v.fuzzy_skin_noise_type)|Fuzzy skin noise octaves|مستويات التشويش|More octaves add fine detail but take longer to calculate.|زيادة المستويات تضيف تفاصيل دقيقة لكنها تطيل الحساب.
+fuzzy_skin_persistence|n|0.5||if:['perlin','billow'].includes(v.fuzzy_skin_noise_type)|Fuzzy skin noise persistence|ثبات التشويش|Strength of the fine detail. Lower is smoother.|قوة التفاصيل الدقيقة. الأقل أنعم.
+fuzzy_skin_first_layer|c|0|||Apply fuzzy skin to first layer|تطبيق الملمس على الطبقة الأولى|Also roughens the first layer. This may reduce adhesion.|يطبّق الخشونة على الطبقة الأولى أيضاً، وقد يقلل الالتصاق.
+@ param_advanced|Advanced|متقدم
+enable_wrapping_detection|c|0||A|Enable clumping detection by probing|كشف التكتل بالفحص|The nozzle probes at certain layers to find plastic clumped around it, which happens when a print comes loose. Needs the prime tower.|تفحص الفوهة عند طبقات معينة وجود بلاستيك متكتل حولها، وهو ما يحدث عند انفصال القطعة. يحتاج برج التهيئة.
+interlocking_beam|c|0||A|Use beam interlocking|تشابك العوارض|Builds crossing beams where two filaments meet, so materials that do not stick are locked mechanically.|يبني عوارض متشابكة عند التقاء مادتين، فتتماسك المواد التي لا تلتصق ببعضها.
+interlocking_beam_width|n|0.8|mm|A if:v.interlocking_beam=='1'|Interlocking beam width|عرض العارضة|Width of the interlocking beams.|عرض عوارض التشابك.
+interlocking_orientation|n|22.5|°|A if:v.interlocking_beam=='1'|Interlocking direction|اتجاه التشابك|Angle of the beams.|زاوية العوارض.
+interlocking_beam_layer_count|i|2||A if:v.interlocking_beam=='1'|Interlocking beam layers|طبقات العارضة|Beam height in layers. Fewer is stronger but riskier.|ارتفاع العارضة بالطبقات. الأقل أقوى لكنه أكثر عرضة للعيوب.
+interlocking_depth|i|2||A if:v.interlocking_beam=='1'|Interlocking depth|عمق التشابك|How many cells the beams reach past the boundary.|عدد الخلايا التي تمتدها العوارض بعد الحد الفاصل.
+interlocking_boundary_avoidance|i|2||A if:v.interlocking_beam=='1'|Interlocking boundary avoidance|الابتعاد عن السطح|Cells kept free near the outside, so beams stay hidden.|عدد الخلايا المتروكة قرب السطح الخارجي لتبقى العوارض مخفية.
+mmu_segmented_region_interlocking_depth|n|0|mm|A if:v.interlocking_beam!='1'|Interlocking depth of a segmented region|عمق تشابك مناطق اللون|Lets painted color regions reach into each other by this depth on alternating layers. 0 disables it.|يجعل مناطق الألوان المرسومة تتداخل بهذا العمق بالتناوب بين الطبقات. القيمة 0 توقفه.
+@ param_gcode|G-code output|مخرجات G-code
+reduce_infill_retraction_mode|s|Auto||A|Reduce infill retraction|تقليل السحب داخل الحشو|Skips retraction when moving inside infill, where strings stay hidden. Saves time.|يتجاوز سحب الخيط عند التنقل داخل الحشو حيث لا تظهر الخيوط. يوفر الوقت.
+~Auto|Auto|تلقائي|On for filaments that do not stick to metal, such as PLA; off for PETG.|مفعّل للمواد قليلة الالتصاق بالمعدن مثل PLA ومعطّل مع PETG.
+~Enabled|Enabled|مفعّل|Always skip.|تجاوز السحب دائماً.
+~Disabled|Disabled|معطّل|Always retract.|سحب الخيط دائماً.
+@ param_gcode|Post-processing scripts|سكربتات ما بعد المعالجة
+post_process|a|||A|Post-processing Scripts|سكربتات ما بعد المعالجة|Paths of scripts that edit the G-code after slicing, separated by semicolons. Leave empty unless you know you need it.|مسارات سكربتات تعدّل ملف G-code بعد التقطيع وتُفصل بفاصلة منقوطة. اتركه فارغاً ما لم تكن تحتاجه.
+@ note|Notes|ملاحظات
+process_notes|a|||A|Process notes|ملاحظات العملية|Your own notes, saved with the preset.|ملاحظاتك الشخصية، وتُحفظ مع الإعداد.

@@ -1,0 +1,112 @@
+## fil_main|Filament|الفيلامنت
+@ param_information|Basic information|معلومات أساسية
+filament_type|t|PLA||L|Type|النوع|Base material. The slicer uses it to choose safe rules, for example for AMS and plates.|المادة الأساسية. يعتمد عليها البرنامج في اختيار القواعد الآمنة، مثل توافق AMS وسطح الطباعة.
+filament_vendor|t|Generic||L|Vendor|الشركة المصنّعة|Manufacturer name, for display only.|اسم الشركة المصنّعة، للعرض فقط.
+default_filament_colour|k|||A|Default color|اللون الافتراضي|Color shown when this filament is added to a project.|اللون الذي يظهر عند إضافة هذا الفيلامنت إلى مشروع.
+filament_diameter|n|1.75|mm|A|Diameter|القطر|Thickness of the filament strand. Used to calculate how much plastic is pushed, so it must be right.|سُمك خيط الفيلامنت. يُستخدم لحساب كمية البلاستيك المدفوعة لذلك يجب أن يكون صحيحاً.
+filament_metal_stickiness|s|None||A|Metal stickiness|الالتصاق بالمعدن|How strongly the plastic clings to a metal nozzle. Decides whether retraction can be skipped inside infill.|مدى التصاق البلاستيك بالفوهة المعدنية. يحدد إمكانية تجاوز السحب داخل الحشو.
+~None|None|غير محدد|Untested; treated like Low.|غير مختبر ويُعامل كالمنخفض.
+~Low|Low|منخفض|For example PLA.|مثل PLA.
+~Medium|Medium|متوسط|Use with care.|استخدمه بحذر.
+~High|High|عالٍ|For example PETG; always retract.|مثل PETG، ويجب السحب دائماً.
+filament_flow_ratio|n|0.98||A|Flow ratio|نسبة التدفق|Scales all plastic for this filament. Usually between 0.95 and 1.05.|تضبط كمية البلاستيك كلها لهذا الفيلامنت. تكون عادة بين 0.95 و1.05.
++ سطح منتفخ أو خشن يعني تدفقاً زائداً فاخفضها. فراغات بين الخطوط تعني نقصاً فارفعها. الأفضل ضبطها من تبويب Calibration.|A bulging, rough top means too much, so lower it. Gaps between lines mean too little, so raise it. The Calibration tab does this best.
+filament_density|n|1.24|g/cm³|A|Density|الكثافة|Used only to estimate weight.|تُستخدم لتقدير الوزن فقط.
+filament_shrink|n|100%|%|A|Shrinkage|الانكماش|Size kept after cooling. If a 100 mm part measures 94 mm, enter 94% and the slicer enlarges it to compensate.|النسبة المتبقية من المقاس بعد التبريد. إذا قاست قطعة طولها 100 مم 94 مم فأدخل 94% ليكبّرها البرنامج تعويضاً.
+filament_velocity_adaptation_factor|n|1||A|Velocity Adaptation Factor|معامل التكيف مع السرعة|How quickly the material adjusts when speed changes. Larger values give shorter speed transitions.|سرعة تكيف المادة مع تغير السرعة. القيم الأكبر تعطي انتقالاً أقصر بين السرعات.
+filament_cost|n|20|money/kg|A|Price|السعر|Price per kilogram, used for the cost estimate.|سعر الكيلوغرام، ويُستخدم لتقدير الكلفة.
+temperature_vitrification|i|45|°C|A|Softening temperature|حرارة التليّن|The material goes soft at this temperature. If the bed is as hot or hotter, open the door or remove the lid to prevent clogs.|الحرارة التي تلين عندها المادة. إذا كان السطح بنفس الحرارة أو أعلى فافتح الباب أو ارفع الغطاء لتجنب الانسداد.
+fins_extrude_safe_temp|i|57|°C|A|Fin extrude safe temperature|الحرارة الآمنة لبثق الزعانف|Safe hotend temperature for fin extrusion, used by custom G-code. 0 disables it.|حرارة آمنة للرأس الساخن عند بثق الزعانف، يستخدمها G-code المخصص. القيمة 0 تعطّلها.
+filament_prime_volume|n|45|mm³|A row:Filament_prime_volume;حجم_التهيئة|Filament change|تبديل الفيلامنت|Plastic printed on the tower to steady the flow after a normal filament change.|كمية البلاستيك المطبوعة على البرج لتثبيت التدفق بعد تبديل الفيلامنت العادي.
+filament_prime_volume_nc|n|60|mm³|A row:Filament_prime_volume;حجم_التهيئة|Hotend change|تبديل الرأس|The same amount after changing the hotend, on printers that can.|الكمية نفسها بعد تبديل الرأس الساخن في الطابعات التي تدعم ذلك.
+filament_change_length|n|10|mm|A row:Filament_ramming_length;طول_الدفع_قبل_التبديل|Extruder change|تبديل الباثق|Filament pushed out before switching extruders, to reduce later oozing.|طول الفيلامنت المدفوع قبل تبديل الباثق لتقليل التسرب لاحقاً.
+filament_change_length_nc|n|10|mm|A row:Filament_ramming_length;طول_الدفع_قبل_التبديل|Hotend change|تبديل الرأس|Filament pushed out before switching hotends.|طول الفيلامنت المدفوع قبل تبديل الرأس الساخن.
+filament_ramming_travel_time|n|0|s|A row:Travel_time_after_ramming;زمن_الحركة_بعد_الدفع|Extruder change|تبديل الباثق|How long the nozzle moves backward after ramming to stop oozing.|مدة حركة الفوهة للخلف بعد الدفع لمنع التسرب.
+filament_ramming_travel_time_nc|n|0|s|A row:Travel_time_after_ramming;زمن_الحركة_بعد_الدفع|Hotend change|تبديل الرأس|The same time for a hotend change.|المدة نفسها عند تبديل الرأس الساخن.
+filament_pre_cooling_temperature|i|0|°C|A row:Precooling_target_temperature;حرارة_التبريد_المسبق|Extruder change|تبديل الباثق|Temperature the nozzle starts cooling toward while ramming. 0 disables it.|الحرارة التي تبدأ الفوهة بالتبريد نحوها أثناء الدفع. القيمة 0 تعطّلها.
+filament_pre_cooling_temperature_nc|i|0|°C|A row:Precooling_target_temperature;حرارة_التبريد_المسبق|Hotend change|تبديل الرأس|The same for a hotend change.|الأمر نفسه عند تبديل الرأس الساخن.
+nozzle_temperature_range_low|i|190|°C|L row:Recommended_nozzle_temperature;حرارة_الفوهة_الموصى_بها|Min|الأدنى|Lowest temperature recommended for this material.|أدنى حرارة موصى بها لهذه المادة.
+nozzle_temperature_range_high|i|240|°C|L row:Recommended_nozzle_temperature;حرارة_الفوهة_الموصى_بها|Max|الأقصى|Highest temperature recommended for this material.|أقصى حرارة موصى بها لهذه المادة.
+@ param_temperature|Print temperature|حرارة الطباعة
+chamber_temperatures|i|0|°C|A if:false|Chamber temperature|حرارة الحجرة|Target chamber temperature.|حرارة الحجرة المطلوبة.
+supertack_plate_temp_initial_layer|i|45|°C|row:Cool_Plate_SuperTack;سطح_Cool_Plate_SuperTack|Initial layer|الطبقة الأولى|Bed temperature on the SuperTack plate for the first layer. 0 means the filament is not suitable for this plate.|حرارة السطح للطبقة الأولى على SuperTack. القيمة 0 تعني أن الفيلامنت لا يناسب هذا السطح.
+supertack_plate_temp|i|45|°C|row:Cool_Plate_SuperTack;سطح_Cool_Plate_SuperTack|Other layers|بقية الطبقات|Bed temperature for all later layers.|حرارة السطح لبقية الطبقات.
+cool_plate_temp_initial_layer|i|35|°C|row:Cool_Plate;سطح_Cool_Plate|Initial layer|الطبقة الأولى|Bed temperature on the Cool Plate for the first layer. This plate normally needs glue.|حرارة السطح للطبقة الأولى على Cool Plate. يحتاج هذا السطح إلى صمغ عادة.
+cool_plate_temp|i|35|°C|row:Cool_Plate;سطح_Cool_Plate|Other layers|بقية الطبقات|Bed temperature for all later layers.|حرارة السطح لبقية الطبقات.
+eng_plate_temp_initial_layer|i|55|°C|row:Engineering_Plate;السطح_الهندسي|Initial layer|الطبقة الأولى|Bed temperature on the Engineering Plate, meant for technical materials.|حرارة السطح الهندسي المخصص للمواد التقنية.
+eng_plate_temp|i|55|°C|row:Engineering_Plate;السطح_الهندسي|Other layers|بقية الطبقات|Bed temperature for all later layers.|حرارة السطح لبقية الطبقات.
+hot_plate_temp_initial_layer|i|55|°C|row:Smooth_PEI_Plate_/_High_Temp_Plate;سطح_PEI_الأملس_/_الحرارة_العالية|Initial layer|الطبقة الأولى|Bed temperature on the smooth PEI plate, which leaves a glossy bottom.|حرارة سطح PEI الأملس الذي يترك قاعاً لامعاً.
+hot_plate_temp|i|55|°C|row:Smooth_PEI_Plate_/_High_Temp_Plate;سطح_PEI_الأملس_/_الحرارة_العالية|Other layers|بقية الطبقات|Bed temperature for all later layers.|حرارة السطح لبقية الطبقات.
+textured_plate_temp_initial_layer|i|55|°C|row:Textured_PEI_Plate;سطح_PEI_المحبب|Initial layer|الطبقة الأولى|Bed temperature on the textured gold plate.|حرارة السطح الذهبي المحبب.
++ إذا لم تلتصق الطبقة الأولى فاغسل السطح بالماء والصابون، ثم ارفع الحرارة 5 درجات.|If the first layer does not stick, wash the plate with dish soap, then add 5 degrees.
+textured_plate_temp|i|55|°C|row:Textured_PEI_Plate;سطح_PEI_المحبب|Other layers|بقية الطبقات|Bed temperature for all later layers.|حرارة السطح لبقية الطبقات.
+nozzle_temperature_initial_layer|i|220|°C|row:Nozzle;الفوهة|Initial layer|الطبقة الأولى|Nozzle temperature for the first layer.|حرارة الفوهة في الطبقة الأولى.
+nozzle_temperature|i|220|°C|row:Nozzle;الفوهة|Other layers|بقية الطبقات|Nozzle temperature for the rest. Hotter bonds layers better but strings more; cooler gives sharper detail.|حرارة الفوهة لبقية الطبقات. الأعلى يقوّي تماسك الطبقات لكنه يزيد الخيوط، والأقل يعطي تفاصيل أحدّ.
+@ param_volumetric_speed|Volumetric speed limitation|حدود التدفق الحجمي
+filament_adaptive_volumetric_speed|c|0||A|Adaptive volumetric speed|تدفق حجمي متكيف|Uses the smaller of two limits: one calculated from line width and layer height, and the maximum below.|يستخدم الأصغر من حدّين: حد محسوب من عرض الخط وارتفاع الطبقة، والحد الأقصى أدناه.
+filament_max_volumetric_speed|n|12|mm³/s|A|Max volumetric speed|أقصى تدفق حجمي|Most plastic the hotend can melt per second. It is the true speed limit: real speed is this value divided by layer height times line width.|أكبر كمية بلاستيك يستطيع الرأس صهرها في الثانية. هو الحد الحقيقي للسرعة: السرعة الفعلية تساوي هذه القيمة مقسومة على ارتفاع الطبقة في عرض الخط.
++ مثال: 12 ÷ (0.2 × 0.42) ≈ 143 مم/ث مهما كانت السرعة المكتوبة أعلى.|Example: 12 / (0.2 x 0.42) is about 143 mm/s, no matter how high the set speed is.
+filament_ramming_volumetric_speed|n|-1|mm³/s|A row:Ramming_volumetric_speed;تدفق_الدفع|Extruder change|تبديل الباثق|Flow while ramming before an extruder change. -1 uses the maximum.|التدفق أثناء الدفع قبل تبديل الباثق. القيمة ‎-1 تستخدم الحد الأقصى.
+filament_ramming_volumetric_speed_nc|n|-1|mm³/s|A row:Ramming_volumetric_speed;تدفق_الدفع|Hotend change|تبديل الرأس|Flow while ramming before a hotend change. -1 uses the maximum.|التدفق أثناء الدفع قبل تبديل الرأس. القيمة ‎-1 تستخدم الحد الأقصى.
+@ param_volumetric_speed|Filament scarf seam settings|إعدادات الدرزة المائلة
+filament_scarf_seam_type|s|none||A|Scarf seam type|نوع الدرزة المائلة|Whether this filament uses the sloped seam that hides the joint.|هل يستخدم هذا الفيلامنت الدرزة المائلة التي تخفي مكان الالتقاء.
+~none|None|بدون|Normal seam.|درزة عادية.
+~external|Contour|المحيط الخارجي|Outside contours only.|المحيط الخارجي فقط.
+~all|Contour and hole|المحيط والثقوب|Contours and holes.|المحيط والثقوب.
+filament_scarf_height|t|10%|mm/%|A|Scarf start height|ارتفاع بداية الميل|Height where the slope starts, in mm or as a percentage of the layer height.|الارتفاع الذي يبدأ عنده الميل، بالمليمتر أو كنسبة من ارتفاع الطبقة.
+filament_scarf_gap|t|15%|mm/%|A|Scarf slope gap|فجوة الدرزة المائلة|Shortens the loop to avoid a bulge at the joint.|يقصّر الحلقة لتجنب انتفاخ مكان الالتقاء.
+filament_scarf_length|n|10|mm|A|Scarf length|طول الدرزة المائلة|Length of the slope. 0 turns it off.|طول الميل. القيمة 0 توقفه.
+## fil_cool|Cooling|التبريد
+@ param_cooling_fan|Part cooling fan|مروحة تبريد القطعة
+close_fan_the_first_x_layers|i|1|layers|row:Initial_layer_fan;مروحة_الطبقات_الأولى|For the first|لأول|Number of first layers that use the special fan speed beside it.|عدد الطبقات الأولى التي تستخدم سرعة المروحة الخاصة بجانبه.
+first_x_layer_part_fan_speed|i|0|%|row:Initial_layer_fan;مروحة_الطبقات_الأولى|Fan speed|سرعة المروحة|Fan speed on those layers. 0 keeps the fan off for better adhesion.|سرعة المروحة في تلك الطبقات. القيمة 0 توقف المروحة ليتحسن الالتصاق.
+part_fan_ramp_layer|i|0|layers|A|Linear ramp up to|زيادة تدريجية حتى|Number of layers over which the fan rises gradually to its normal speed.|عدد الطبقات التي ترتفع خلالها المروحة تدريجياً إلى سرعتها المعتادة.
+fan_min_speed|i|100|%|row:Min_fan_speed_threshold;حد_المروحة_الأدنى|Fan speed|سرعة المروحة|Fan speed when a layer takes exactly the time set beside it. Longer layers may have no fan.|سرعة المروحة عندما تستغرق الطبقة الزمن المحدد بجانبها. الطبقات الأطول قد تعمل بلا مروحة.
+fan_cooling_layer_time|i|100|s|row:Min_fan_speed_threshold;حد_المروحة_الأدنى|Layer time|زمن الطبقة|Layers shorter than this start using the fan.|الطبقات الأقصر من هذا الزمن تبدأ باستخدام المروحة.
+fan_max_speed|i|100|%|row:Max_fan_speed_threshold;حد_المروحة_الأقصى|Fan speed|سرعة المروحة|Highest fan speed, used for very short layers.|أعلى سرعة للمروحة، وتُستخدم للطبقات القصيرة جداً.
+slow_down_layer_time|i|8|s|row:Max_fan_speed_threshold;حد_المروحة_الأقصى|Layer time|زمن الطبقة|Layers shorter than this get maximum fan, and printing slows so each layer has time to harden.|الطبقات الأقصر من هذا الزمن تحصل على أقصى تبريد وتُبطأ الطباعة لتتصلب كل طبقة.
+reduce_fan_stop_start_freq|c|1||A|Keep fan always on|إبقاء المروحة تعمل دائماً|Never stops the fan; keeps at least the minimum speed.|لا تتوقف المروحة وتبقى على السرعة الدنيا على الأقل.
+slow_down_for_layer_cooling|c|1|||Slow printing down for better layer cooling|إبطاء الطباعة لتبريد أفضل|Slows small layers to meet the minimum layer time. Protects thin tips from melting.|يبطئ الطبقات الصغيرة لتحقيق أقل زمن للطبقة. يحمي الأطراف الرفيعة من الذوبان.
+no_slow_down_for_cooling_on_outwalls|c|0||A|Don't slow down outer walls|عدم إبطاء الجدران الخارجية|Keeps outer wall speed constant so the shine does not change between layers.|يثبّت سرعة الجدار الخارجي حتى لا يتغير اللمعان بين الطبقات.
+slow_down_min_speed|n|20|mm/s|A|Min print speed|أدنى سرعة طباعة|Slowest speed allowed while slowing for cooling.|أبطأ سرعة مسموحة عند الإبطاء للتبريد.
+enable_overhang_bridge_fan|c|1||A|Force cooling for overhangs and bridges|تبريد إجباري للبروزات والجسور|Uses a special fan speed on overhangs and bridges.|يستخدم سرعة مروحة خاصة للبروزات والجسور.
+overhang_fan_threshold|s|50%||A en:v.enable_overhang_bridge_fan=='1'|Cooling overhang threshold|حد التبريد للبروز|Forced cooling starts when this much of the line hangs over air.|يبدأ التبريد الإجباري عندما يكون هذا القدر من الخط معلقاً.
+=ovh
+overhang_threshold_participating_cooling|s|100%||A en:v.enable_overhang_bridge_fan=='1'|Overhang threshold for participating cooling|حد البروز المشارك في الإبطاء|Overhangs beyond this degree are also slowed when a layer needs more cooling time.|البروزات التي تتجاوز هذه الدرجة تُبطأ أيضاً عندما تحتاج الطبقة وقت تبريد أطول.
+=ovh
+overhang_fan_speed|i|100|%|A en:v.enable_overhang_bridge_fan=='1'|Fan speed for overhangs|سرعة المروحة للبروزات|Fan speed on overhangs and bridges. High for PLA, low for ABS.|سرعة المروحة على البروزات والجسور. عالية مع PLA ومنخفضة مع ABS.
+pre_start_fan_time|n|0|s|A|Pre start fan time|تشغيل المروحة مسبقاً|Starts the fan 0 to 5 seconds early, because it needs time to spin up.|يشغّل المروحة قبل الموعد بمدة 0 إلى 5 ثوانٍ لأنها تحتاج وقتاً لتتسارع.
+ironing_fan_speed|i|-1|%|A|Ironing fan speed|سرعة المروحة عند الكيّ|Fan speed while ironing. -1 leaves it unchanged.|سرعة المروحة أثناء الكيّ. القيمة ‎-1 تتركها دون تغيير.
+@ param_cooling_fan|Auxiliary part cooling fan|مروحة التبريد المساعدة
+close_additional_fan_first_x_layers|i|1|layers|A row:Initial_layer_fan;مروحة_الطبقات_الأولى|For the first|لأول|Number of first layers that use the special auxiliary fan speed.|عدد الطبقات الأولى التي تستخدم سرعة خاصة للمروحة المساعدة.
+first_x_layer_fan_speed|n|40|%|A row:Initial_layer_fan;مروحة_الطبقات_الأولى|Fan speed|سرعة المروحة|Auxiliary fan speed on those layers.|سرعة المروحة المساعدة في تلك الطبقات.
+additional_fan_full_speed_layer|i|0|layers|A row:Linear_ramp_up;زيادة_تدريجية|At layer|عند الطبقة|Layer at which the auxiliary fan reaches the speed beside it.|الطبقة التي تصل عندها المروحة المساعدة إلى السرعة المجاورة.
+additional_cooling_fan_speed|i|70|%|A row:Linear_ramp_up;زيادة_تدريجية|ramp up to|الزيادة حتى|Normal auxiliary fan speed during the print. Set it to 0 for ABS and ASA to avoid warping.|السرعة المعتادة للمروحة المساعدة أثناء الطباعة. اجعلها 0 مع ABS وASA لتجنب التقوس.
+## fil_over|Setting Overrides|تجاوز الإعدادات
+@ param_retraction|Retraction|سحب الخيط
+filament_retraction_length|o|nil|mm|A|Length|الطول|Tick the box to replace the printer's retraction length for this filament only.|فعّل المربع لاستبدال طول السحب الخاص بالطابعة لهذا الفيلامنت فقط.
+filament_z_hop|o|nil|mm|A|Z hop when retract|رفع Z عند السحب|Filament-specific nozzle lift during travel.|ارتفاع الفوهة أثناء التنقل خاص بهذا الفيلامنت.
+filament_z_hop_types|o|nil||A|Z Hop Type|نوع رفع Z|Filament-specific lift movement: straight, slope or spiral.|شكل حركة الرفع لهذا الفيلامنت: مستقيم أو مائل أو حلزوني.
+filament_retraction_speed|o|nil|mm/s|A|Retraction Speed|سرعة السحب|How fast the filament is pulled back.|سرعة سحب الفيلامنت إلى الخلف.
+filament_deretraction_speed|o|nil|mm/s|A|Deretraction Speed|سرعة إعادة الدفع|How fast it is pushed forward again.|سرعة إعادة دفعه إلى الأمام.
+filament_retract_restart_extra|o|nil|mm|A|Extra length on restart|طول إضافي عند الاستئناف|Extra plastic pushed after travel. Rarely needed.|بلاستيك إضافي يُدفع بعد التنقل. نادراً ما يلزم.
+filament_retraction_minimum_travel|o|nil|mm|A|Travel distance threshold|حد مسافة التنقل|Travel moves shorter than this do not retract.|التنقلات الأقصر من هذه المسافة لا يحدث فيها سحب.
+filament_retract_when_changing_layer|o|nil||A|Retract when change layer|السحب عند تغيير الطبقة|Forces a retraction at every new layer.|يفرض سحباً عند كل طبقة جديدة.
+filament_wipe|o|nil||A|Wipe while retracting|المسح أثناء السحب|Wipes the nozzle along the last line while retracting.|تمسح الفوهة على آخر خط أثناء السحب.
+filament_wipe_distance|o|nil|mm|A|Wipe Distance|مسافة المسح|Length of that wipe move.|طول حركة المسح.
+filament_retract_before_wipe|o|nil|%|A|Retract amount before wipe|نسبة السحب قبل المسح|Part of the retraction done quickly before wiping starts.|الجزء من السحب الذي يتم سريعاً قبل بدء المسح.
+filament_long_retractions_when_cut|o|nil||A|Long retraction when cut (experimental)|سحب طويل عند القطع (تجريبي)|Pulls the filament farther back before cutting it, so less is wasted in purging. May raise the risk of clogs.|يسحب الفيلامنت مسافة أطول قبل قطعه فيقل هدر التفريغ. قد يزيد احتمال الانسداد.
+@ param_speed|Speed|السرعة
+override_process_overhang_speed|c|0||A|Override overhang speed|تجاوز سرعة البروز|Uses overhang speeds stored in the filament instead of those in the process.|يستخدم سرعات البروز المحفوظة مع الفيلامنت بدلاً من سرعات العملية.
+## fil_adv|Advanced|متقدم
+@ param_gcode|Filament start G-code|كود بداية الفيلامنت
+filament_start_gcode|a|; filament start gcode||A|Filament start G-code|كود بداية الفيلامنت|Commands run when printing with this filament begins.|أوامر تُنفذ عند بدء الطباعة بهذا الفيلامنت.
+@ param_gcode|Filament end G-code|كود نهاية الفيلامنت
+filament_end_gcode|a|; filament end gcode||A|Filament end G-code|كود نهاية الفيلامنت|Commands run when printing with this filament ends.|أوامر تُنفذ عند انتهاء الطباعة بهذا الفيلامنت.
+## fil_note|Notes|ملاحظات
+@ note|Notes|ملاحظات
+filament_notes|a|||A|Filament notes|ملاحظات الفيلامنت|Your own notes, for example best temperature or drying time.|ملاحظاتك الخاصة، مثل أفضل حرارة أو مدة التجفيف.
+## fil_multi|Multi Filament|تعدد الفيلامنت
+@ param_flush|Multi Filament|تعدد الفيلامنت
+filament_flush_temp|i|0|°C|A|Purge temperature|حرارة التفريغ|Nozzle temperature while pushing out the old color. 0 uses the top of the recommended range.|حرارة الفوهة أثناء إخراج اللون القديم. القيمة 0 تستخدم أعلى الحرارة الموصى بها.
+filament_flush_volumetric_speed|n|0|mm³/s|A|Purge volumetric speed|تدفق التفريغ|How quickly the old color is pushed out. 0 uses the maximum flow.|سرعة إخراج اللون القديم. القيمة 0 تستخدم أقصى تدفق.

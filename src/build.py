@@ -125,7 +125,7 @@ D['pics'] = pics
 D['printerPic'] = img(R + 'profiles/BBL/Bambu Lab P2S_cover.png', 160)
 D['icons'] = icons
 html = rd('template.html').replace('/*DATA*/', 'const D=' + json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';')
-html = html.replace('/*APP*/', rd('app.js') + rd('draw.js')).replace('/*CSS*/', rd('style.css'))
+html = html.replace('/*APP*/', rd('app.js') + rd('file.js') + rd('draw.js')).replace('/*CSS*/', rd('style.css'))
 open(os.path.join(here, '..', 'index.html'), 'w', encoding='utf8').write(html)
 print('entries', len(allk), {s: len(keys(s)) for s in ('process', 'filament', 'printer', 'prefs')}, 'pics', len(pics), 'KB', len(html.encode()) // 1024)
 print('\n'.join(sorted(set(errors))) or 'no errors')

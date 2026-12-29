@@ -28,7 +28,7 @@ function vPlate(c,W,H,top,bot){const sc=Math.min(W/350,(H-top-bot)/235)*cam.z,cx
  items.sort((a,b)=>b.w-a.w).forEach(i=>i.f());
  const K=[[col,'Model','المجسم']];if(tw)K.push([C.tower,'Prime tower','برج التهيئة']);if(br)K.push([C.brim,'Brim','حافة التثبيت']);if(n>0)K.push([C.skirt,'Skirt','التنورة']);if(rl>0)K.push([C.sup,'Raft','المنصة']);
  return[K,[`Drag to turn, scroll to zoom. Bed ${esc(filBed())} °C for filament 1.`,`اسحب للتدوير وحرّك العجلة للتكبير. حرارة السطح ${esc(filBed())} °م للفيلامنت 1.`]]}
-const filBed=()=>{const k=PL[S.plate][2];return S.fmods[0][k]??pick(filPreset(0)[k])??'-'};
+const filBed=()=>{const k=PL[S.plate][2];return E[k]?filVal(0,k):pick(filPreset(0)[k])??'-'};
 function mixc(h,a){const n=parseInt(h.slice(1),16),t=a>0?255:0;a=Math.abs(a);const f=x=>Math.round(x+(t-x)*a);return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
 /* side section of a small part with an overhang */
 function vSide(c,W,H,top,bot){const raft=Math.min(8,+v.raft_layers||0),lh=Math.max(.04,num('layer_height')||.2),l0=Math.max(.04,num('initial_layer_print_height')||.2),T=10,B=5;

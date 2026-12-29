@@ -15,6 +15,7 @@
     <button data-ui="u_undo" aria-label="Undo"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.700"><path d="M6 1 2 5l4 4M2 5h7a5 5 0 0 1 5 5v2"/></svg></button>
     <button data-ui="u_redo" aria-label="Redo"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.700"><path d="m10 1 4 4-4 4M14 5H7a5 5 0 0 0-5 5v2"/></svg></button>
     <div class="tools">
+      <button id="openBtn"><span class="en">Open 3MF</span><span class="ar">افتح ملف 3MF</span></button><input id="file" type="file" accept=".3mf" hidden>
       <div class="search"><input id="q" type="search" autocomplete="off" aria-label="بحث / Search"><div id="hits" role="listbox" hidden></div></div>
       <div class="seg" id="lang" role="group" aria-label="Language"><button data-l="both">ع + EN</button><button data-l="ar">العربية</button><button data-l="en">English</button></div>
       <button id="prefsBtn" class="ghost"><span class="en">Preferences</span><span class="ar">التفضيلات</span></button>
@@ -36,6 +37,7 @@
   <section id="dock" aria-label="Explanations"><div id="dockHead"></div><div id="cards"></div></section>
 </main>
 <nav id="mobileNav"><button data-m="side"></button><button data-m="stage"></button><button data-m="dock"></button></nav>
+<div id="drop" hidden><p><span class="en">Drop the 3MF file here</span><span class="ar">أفلت ملف 3MF هنا</span></p></div>
 <div id="toast" role="status" hidden></div>
 <script>/*DATA*/</script>
 <script>/*APP*/</script>

@@ -13,7 +13,7 @@ const fresh=()=>({lang:'both',theme:'light',adv:true,nozzle:'0.4',flow:0,plate:'
 let S=fresh();
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&Array.isArray(o.fils)&&o.fils.length&&o.fmods?.length===o.fils.length&&E[o.sel])S=Object.assign(S,o,{win:null})}catch(e){}
 if(S.ctx!=='process'&&S.ctx!=='ui'){S.ctx='process';S.page='quality';S.sel='layer_height'}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,F3?JSON.stringify(Object.assign(JSON.parse(snap),{lang:S.lang,theme:S.theme,adv:S.adv})):JSON.stringify(S))}catch(e){}};
 /* ---------- presets ---------- */
 const machine=()=>P.machine[`Bambu Lab P2S ${S.nozzle} nozzle`];
 const procs=()=>Object.keys(P.process).filter(n=>P.process[n]._c.includes(S.nozzle));
@@ -22,7 +22,7 @@ const short=n=>n.split(' @')[0];
 function fils(){const m={};for(const n in P.filament){const c=P.filament[n]._c||P.filament[D.fbase]._c;if(c.includes(S.nozzle))m[short(n)]=n}return m}
 function filPreset(i){const m=fils(),n=m[S.fils[i].p]||m['Generic PLA'];return Object.assign({},P.filament[D.fbase],P.filament[n])}
 const pick=v=>Array.isArray(v)?v[S.flow]:v;
-function base(r){let v;
+function base(r){let v=fileBase(r);if(v!==undefined)return v;
  if(r.sec==='process')v=P.process[S.proc][r.k];
  else if(r.sec==='printer')v=machine()[r.k];
  else if(r.sec==='filament')v=filPreset(S.cur)[r.k];
@@ -44,8 +44,7 @@ function show(r){const x=get(r);if(r.t==='c')return x==='1'?pair('On','مفعّ�
  if(r.t==='f')return x==='0'?pair('Default','افتراضي'):x;
  if(r.t==='s'||r.t==='p'){const o=opts(r).find(o=>o[0]===x);return o?optText(o):x}
  if(r.t==='o'&&x==='nil')return pair('From printer','من الطابعة');
- if(r.t==='g'||r.t==='a'||r.t==='k')return'';return x===''?'':fmt(x)+(r.u?' '+r.u:'')}
-const fmt=x=>String(x).replace(/%$/,'')===String(x)?x:x;
+ if(r.t==='g'||r.t==='a'||r.t==='k')return'';return x===''?'':r.u==='%'?strip(r,x)+'%':x+(r.u&&!String(x).endsWith('%')?' '+r.u:'')}
 /* ---------- controls ---------- */
 const strip=(r,x)=>r.u==='%'?String(x).replace('%',''):x;
 function control(r,off){const x=get(r),d=off||r.lock?'disabled':'',id=`id="c_${r.k}" data-k="${r.k}" aria-label="${esc(r.e+' / '+r.a)}"`;
@@ -80,27 +79,27 @@ function side(){const keep=$('#side .rows:not(#winHost *)')?.scrollTop||0, fl=Ob
  if(!pages.some(p=>p.id===procPage))procPage='quality';
  const host=$('#winHost'), dirty=Object.keys(S.mods).length;
  const h=`<div class="sh"><button class="lab" style="width:auto" data-ui="n_printer">${two('Printer','الطابعة')}</button><span class="sp"></span><button class="ic" data-ui="n_psel" aria-label="Printer selection">⚙</button></div>
- <div class="prn"><div><button data-ui="n_printer"><img src="${D.printerPic}" alt=""><br>Bambu Lab P2S</button><button class="pen" data-win="printer" title="${pair('Printer settings','إعدادات الطابعة')}" aria-label="Printer settings">✎</button></div>
+ <div class="prn"><div><button data-ui="n_printer"><img src="${D.printerPic}" alt=""><br>${esc(F3&&!F3.mk?F3.printer:'Bambu Lab P2S')}</button><button class="pen" data-win="printer" title="${pair('Printer settings','إعدادات الطابعة')}" aria-label="Printer settings">✎</button></div>
  <div><button class="sw" style="background:${PL[S.plate][1]}" data-ui="n_bed" aria-label="Plate type"></button><select data-s="plate" aria-label="Plate type">${Object.keys(PL).map(p=>`<option value="${p}" ${p===S.plate?'selected':''}>${pair(p,PL[p][0])}</option>`).join('')}</select></div>
  <button class="sync" data-ui="n_sync"><span style="color:var(--g);font-size:20px;line-height:1">⟳</span><span>${two('Sync info','مزامنة')}</span></button></div>
- <div class="noz"><label><button class="lab" data-ui="n_dia">${two('Diameter','القطر')}</button><select data-s="nozzle" aria-label="Nozzle diameter">${NOZ.map(n=>`<option ${n===S.nozzle?'selected':''}>${n}</option>`).join('')}</select></label>
+ <div class="noz"><label><button class="lab" data-ui="n_dia">${two('Diameter','القطر')}</button><select data-s="nozzle" ${F3&&!F3.mk?'disabled':''} aria-label="Nozzle diameter">${NOZ.map(n=>`<option ${n===S.nozzle?'selected':''}>${n}</option>`).join('')}</select></label>
  <label><button class="lab" data-ui="n_flow">${two('Flow','التدفق')}</button><select data-s="flow" aria-label="Nozzle flow"><option value="0">Standard</option><option value="1" ${S.flow?'selected':''}>High Flow</option></select></label></div>
  <div class="sh"><button class="lab" style="width:auto" data-ui="f_slot">${two('Project Filaments','فيلامنتات المشروع')}</button><span class="sp"></span><div class="pill"><button data-ui="f_purge">${pair('Purging volumes','كميات التفريغ').split(' | ')[0]}</button></div><button class="ic" data-fil="add" aria-label="Add filament">＋</button><button class="ic" data-fil="del" aria-label="Remove filament">－</button><button class="ic" data-ui="f_ams" aria-label="Sync with AMS">⇄</button><button class="ic" data-ui="f_set" aria-label="Filament selection">⚙</button></div>
- <div class="fils">${S.fils.map((f,i)=>`<div class="fil"><span class="chip" style="background:${esc(f.c)};color:${lum(f.c)?'#000':'#fff'}">${i+1}<input type="color" value="${f.c}" data-color="${i}" aria-label="Color ${i+1}"></span><select data-filp="${i}" aria-label="Filament ${i+1}">${fl.map(n=>`<option ${n===f.p?'selected':''}>${esc(n)}</option>`).join('')}</select><button class="dots" data-win="filament" data-i="${i}" title="${pair('Edit filament','تعديل الفيلامنت')}" aria-label="Edit filament ${i+1}">…</button></div>`).join('')}</div>
+ <div class="fils">${S.fils.map((f,i)=>`<div class="fil"><span class="chip" style="background:${esc(f.c)};color:${lum(f.c)?'#000':'#fff'}">${i+1}<input type="color" value="${f.c}" data-color="${i}" aria-label="Color ${i+1}"></span><select data-filp="${i}" aria-label="Filament ${i+1}">${(fl.includes(f.p)?fl:[f.p,...fl]).map(n=>`<option ${n===f.p?'selected':''}>${esc(n)}</option>`).join('')}</select><button class="dots" data-win="filament" data-i="${i}" title="${pair('Edit filament','تعديل الفيلامنت')}" aria-label="Edit filament ${i+1}">…</button></div>`).join('')}</div>
  <button class="mix" data-ui="f_mix">＋ ${two('Add Mixed Filament','إضافة فيلامنت ممزوج')}</button>
  <div class="sh"><button class="lab" style="width:auto" data-ui="c_preset">${two('Process','العملية')}</button><div class="pill" data-ui="c_scope"><button class="on">Global</button><button>Objects</button></div><span class="sp"></span>${advTog()}<button class="ic" data-ui="c_list" aria-label="Object table">☰</button><button class="ic" data-ui="c_cmp" aria-label="Compare presets">⇆</button></div>
- <div class="preset"><select data-s="proc" aria-label="Process preset">${procs().map(n=>`<option value="${esc(n)}" ${n===S.proc?'selected':''}>${n===S.proc&&dirty?'* ':''}${esc(n)}</option>`).join('')}</select>${dirty?`<button class="rst" data-rstall="mods" title="${pair('Reset all changes','إرجاع كل التغييرات')}" aria-label="Reset all">↺</button>`:''}<button class="sh-i" data-ui="c_save" aria-label="Save preset">💾</button></div>
+ <div class="preset"><select data-s="proc" aria-label="Process preset" ${F3&&!F3.pk?'disabled':''}>${F3&&!F3.pk?`<option selected>${esc(F3.proc||'-')}</option>`:''}${procs().map(n=>`<option value="${esc(n)}" ${n===S.proc&&!(F3&&!F3.pk)?'selected':''}>${n===S.proc&&dirty?'* ':''}${esc(n)}</option>`).join('')}</select>${dirty?`<button class="rst" data-rstall="mods" title="${pair('Reset all changes','إرجاع كل التغييرات')}" aria-label="Reset all">↺</button>`:''}<button class="sh-i" data-ui="c_save" aria-label="Save preset">💾</button></div>
  ${tabs('process',pages,procPage)}<div class="rows">${rows(D.process.find(p=>p.id===procPage),S.adv)}</div>`;
  const s=$('#side');const inside=host.parentNode===s;if(inside)host.remove();s.innerHTML=h;if(inside)s.append(host);$('.rows',s).scrollTop=keep}
 const lum=c=>{const n=parseInt(c.slice(1),16);return(n>>16)*.3+(n>>8&255)*.59+(n&255)*.11>140};
 /* ---------- windows ---------- */
 const WT={printer:['Printer settings','إعدادات الطابعة'],filament:['Filament settings','إعدادات الفيلامنت'],prefs:['Preferences','التفضيلات']};
 function win(){const h=$('#winHost');if(!S.win){h.innerHTML='';return}const w=S.win,keep=$('.rows',h)?.scrollTop||0;
- const page=D[w.t].find(p=>p.id===w.page), nm=w.t==='printer'?`Bambu Lab P2S ${S.nozzle} nozzle`:w.t==='filament'?`${S.cur+1} · ${S.fils[S.cur].p}`:'';
+ const page=D[w.t].find(p=>p.id===w.page), nm=w.t==='printer'?(F3&&!F3.mk?F3.pr:`Bambu Lab P2S ${S.nozzle} nozzle`):w.t==='filament'?`${S.cur+1} · ${S.fils[S.cur].p}`:'';
  h.innerHTML=`<div class="win" role="dialog" aria-label="${WT[w.t][0]}"><div class="wt"><b>${two(...WT[w.t])}</b>${nm?`<span>${esc(nm)}</span>`:''}<button data-close aria-label="Close">✕</button></div>${w.t!=='prefs'?`<div class="preset" style="justify-content:flex-end">${advTog()}</div>`:''}${tabs(w.t,D[w.t],w.page)}<div class="rows">${rows(page,S.adv||w.t==='prefs')}</div></div>`;
  if(w.keep===w.page)$('.rows',h).scrollTop=keep;w.keep=w.page}
 /* ---------- explanations ---------- */
-function speedLimit(){const w=num('outer_wall_line_width')||.42,h=num('layer_height')||.2,i=S.ctx==='filament'?S.cur:0,m=parseFloat(pick(filPreset(i).filament_max_volumetric_speed))||12;const mv=parseFloat(S.fmods[i].filament_max_volumetric_speed)||m;return[mv,h,w,Math.round(mv/(h*w)),i+1]}
+function speedLimit(){const w=num('outer_wall_line_width')||.42,h=num('layer_height')||.2,i=S.ctx==='filament'?S.cur:0,mv=parseFloat(filVal(i,'filament_max_volumetric_speed'))||12;return[mv,h,w,Math.round(mv/(h*w)),i+1]}
 function live(k){
  if(k==='layer_height'||k==='initial_layer_print_height'){const h=num('layer_height'),i=num('initial_layer_print_height');if(h<=0)return'';const n=Math.max(1,Math.ceil((50-i)/h-1e-6)+1);return two(`Now: a 50 mm tall part needs about ${n} layers.`,`الآن: قطعة بارتفاع 50 مم تحتاج نحو ${n} طبقة.`)}
  if(k==='outer_wall_speed'||k==='filament_max_volumetric_speed'){const[a,h,w,l,fi]=speedLimit(),s=num('outer_wall_speed');const ok=s<=l;return two(`Now, filament ${fi} allows ${l} mm/s on the outer wall (${a} ÷ (${h} × ${w})). The set speed is ${s} mm/s, so ${ok?'it can be reached':'the real speed will be lower'}.`,`الآن يسمح الفيلامنت ${fi} بسرعة ${l} مم/ث للجدار الخارجي (${a} ÷ (${h} × ${w})). السرعة المحددة ${s} مم/ث، ${ok?'ويمكن بلوغها':'لذلك ستكون السرعة الفعلية أقل'}.`)}
@@ -120,9 +119,10 @@ function card(r){const ui=r.sec==='ui';let m='';
  ${r.ta?`<div class="tip"><p class="ar">${arT(r.ta)}</p><p class="en">${esc(r.te)}</p></div>`:''}${l?`<div class="live">${l}</div>`:''}
  ${cur!==null?`<ul class="opts">${opts(r).map(o=>`<li class="${o[0]===cur?'on2':''}"><button data-opt="${r.k}" data-v="${esc(o[0])}" class="${o[0]===cur?'on':''}" ${r.lock?'disabled':''}>${o[5]?ico(o[5]):'<span class="r"></span>'}<span><span class="n">${o[1]===o[2]?`<b>${esc(o[1])}</b>`:`<b class="en">${esc(o[1])}</b><b class="ar">${esc(o[2])}</b>`}</span>${o[4]?`<span class="d ar">${arT(o[4])}</span>`:''}${o[3]?`<span class="d en">${esc(o[3])}</span>`:''}</span></button></li>`).join('')}</ul>`:''}</article>`}
 let dockId='';
-function dock(jump){const ui=S.ctx==='ui',src=ui?null:D[S.ctx].find(p=>p.id===S.page),gs=ui?D.ui:src.g;
+function dock(jump){if(S.ctx==='file'){$('#dockHead').innerHTML=`<h1>${two('Your file','ملفك')}<small dir="auto">${esc(F3.name)}</small></h1><button data-ctx="process">${two('Settings','الإعدادات')}</button>`;const c=$('#cards'),k=dockId==='file'?c.scrollTop:0;dockId='file';c.innerHTML=filePage();c.scrollTop=k;return}
+ const ui=S.ctx==='ui',src=ui?null:D[S.ctx].find(p=>p.id===S.page),gs=ui?D.ui:src.g;
  const t=ui?['Buttons and panels','الأزرار واللوحات']:[(S.ctx==='process'?'Process':WT[S.ctx][0])+' › '+src.e,(S.ctx==='process'?'العملية':WT[S.ctx][1])+' ‹ '+src.a];
- $('#dockHead').innerHTML=`<h1>${two(...t)}</h1><button data-ctx="${ui?'process':'ui'}">${ui?two('Settings','الإعدادات'):two('Buttons','الأزرار')}</button>`;
+ $('#dockHead').innerHTML=`<h1>${two(...t)}</h1>${F3?`<button data-fshow class="fb">${two('Your file','ملفك')}</button>`:''}<button data-ctx="${ui?'process':'ui'}">${ui?two('Settings','الإعدادات'):two('Buttons','الأزرار')}</button>`;
  const c=$('#cards'),id=S.ctx+S.page,keep=id===dockId?c.scrollTop:0;dockId=id;
  c.innerHTML=gs.map(g=>`<div class="gh">${ico(g.ic)}${two(g.e,g.a)}</div>${g.r.map(card).join('')}`).join('')+`<p class="foot ar">محاكاة تعليمية غير رسمية مبنية على Bambu Studio 2.9.2.65. البرنامج وأيقوناته ورسوماته من Bambu Lab برخصة AGPL-3.0.</p><p class="foot en">Unofficial learning replica based on Bambu Studio 2.9.2.65. The program, its icons and illustrations are by Bambu Lab, licensed AGPL-3.0.</p>`;
  c.scrollTop=keep;if(jump)reveal(c,`[data-card="${S.sel}"]`,1)}
@@ -181,7 +181,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-sel
  const u=t.closest('[data-ui]');if(u)go(u.dataset.ui,{dock:1})});
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(d.s){if(d.s==='flow')S.flow=+t.value;else S[d.s]=t.value;if(d.s==='nozzle'){if(!procs().includes(S.proc))S.proc=machine()._def;const m=fils();S.fils.forEach(f=>{if(!m[f.p])f.p='Generic PLA'});if(+v.layer_height>+S.nozzle)delete S.mods.layer_height}return go({plate:'n_bed',nozzle:'n_dia',flow:'n_flow',proc:'c_preset'}[d.s])}
- if(d.filp){S.fils[d.filp].p=t.value;S.fmods[d.filp]={};S.cur=+d.filp;return all()}
+ if(d.filp){if(F3?.fil[d.filp])F3.fil[d.filp].gone=1;S.fils[d.filp].p=t.value;S.fmods[d.filp]={};S.cur=+d.filp;return all()}
  if(d.color){S.fils[d.color].c=t.value;return all()}
  if(d.k)set(E[d.k],t.value)});
 document.addEventListener('keydown',e=>{const t=e.target;

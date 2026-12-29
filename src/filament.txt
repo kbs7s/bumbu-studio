@@ -72,7 +72,7 @@ slow_down_min_speed|n|20|mm/s|A|Min print speed|أدنى سرعة طباعة|Slo
 enable_overhang_bridge_fan|c|1||A|Force cooling for overhangs and bridges|تبريد إجباري للبروزات والجسور|Uses a special fan speed on overhangs and bridges.|يستخدم سرعة مروحة خاصة للبروزات والجسور.
 overhang_fan_threshold|s|50%||A en:v.enable_overhang_bridge_fan=='1'|Cooling overhang threshold|حد التبريد للبروز|Forced cooling starts when this much of the line hangs over air.|يبدأ التبريد الإجباري عندما يكون هذا القدر من الخط معلقاً.
 =ovh
-overhang_threshold_participating_cooling|s|100%||A en:v.enable_overhang_bridge_fan=='1'|Overhang threshold for participating cooling|حد البروز المشارك في الإبطاء|Overhangs beyond this degree are also slowed when a layer needs more cooling time.|البروزات التي تتجاوز هذه الدرجة تُبطأ أيضاً عندما تحتاج الطبقة وقت تبريد أطول.
+overhang_threshold_participating_cooling|s|95%||A en:v.enable_overhang_bridge_fan=='1'|Overhang threshold for participating cooling|حد البروز المشارك في الإبطاء|Overhangs beyond this degree are also slowed when a layer needs more cooling time.|البروزات التي تتجاوز هذه الدرجة تُبطأ أيضاً عندما تحتاج الطبقة وقت تبريد أطول.
 =ovh
 overhang_fan_speed|i|100|%|A en:v.enable_overhang_bridge_fan=='1'|Fan speed for overhangs|سرعة المروحة للبروزات|Fan speed on overhangs and bridges. High for PLA, low for ABS.|سرعة المروحة على البروزات والجسور. عالية مع PLA ومنخفضة مع ABS.
 pre_start_fan_time|n|0|s|A|Pre start fan time|تشغيل المروحة مسبقاً|Starts the fan 0 to 5 seconds early, because it needs time to spin up.|يشغّل المروحة قبل الموعد بمدة 0 إلى 5 ثوانٍ لأنها تحتاج وقتاً لتتسارع.

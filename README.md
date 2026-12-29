@@ -6,6 +6,10 @@ An interactive learning replica of the Bambu Studio settings for the P2S, with A
 
 **الموقع / Live site:** https://kbs7s.github.io/bumbu-studio/
 
+**قراءة ملفات 3MF:** افتح ملف Bambu Studio أو أفلته في الصفحة لترى إعداداته وما يختلف عن القالب الأصلي. الملف يُقرأ داخل المتصفح ولا يُرفع.
+
+**3MF reader:** open or drop a Bambu Studio file to see its settings and what differs from the original preset. The file is read in the browser and never uploaded. It does not slice.
+
 يمكن أيضاً تنزيل `index.html` وفتحه مباشرة بلا إنترنت. / You can also download `index.html` and open it offline.
 
 ## Build
